@@ -26,6 +26,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://jibril-filali.page.gd/project-narukla.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://jibril-filali.page.gd/project-football.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

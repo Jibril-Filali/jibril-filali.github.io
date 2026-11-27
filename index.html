@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jibril Filali · Portfolio</title>
-  <meta name="description" content="Portfolio de Jibril Filali, étudiant en BUT MMI à l'IUT de Troyes. Développement web, design et projets interactifs.">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pf_booted')==='1')document.documentElement.classList.add('booted')}catch(e){}</script>
+  <title>Jibril Filali · Développeur web</title>
+  <meta name="description" content="Jibril Filali, développeur web, étudiant en 2e année de BUT MMI à l'IUT de Troyes et président de Narukla, agence web étudiante. Projets, compétences et contact.">
   <meta name="author" content="Jibril Filali">
   <meta property="og:title" content="Jibril Filali · Portfolio">
-  <meta property="og:description" content="Portfolio de Jibril Filali, étudiant en BUT MMI à l'IUT de Troyes. Développement web, design et projets interactifs.">
+  <meta property="og:description" content="Développeur web, étudiant en 2e année de BUT MMI à l'IUT de Troyes et président de Narukla, agence web étudiante.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jibril-filali.page.gd/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Jibril Filali · Portfolio">
-  <meta name="twitter:description" content="Portfolio de Jibril Filali, étudiant en BUT MMI à l'IUT de Troyes.">
+  <meta name="twitter:description" content="Développeur web, étudiant en 2e année de BUT MMI et président de Narukla.">
   <link rel="canonical" href="https://jibril-filali.page.gd/">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,120 +22,6 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- VIRUS OVERLAY — starts hidden, shown by JS after loader -->
-  <div class="virus-overlay" id="virusOverlay">
-    <div class="virus-box" id="virusBox">
-      <div class="virus-titlebar">
-        <span class="vt-dot" style="background:#ff5f57"></span>
-        <span class="vt-dot" style="background:#febc2e"></span>
-        <span class="vt-dot" style="background:#28c840"></span>
-        <span class="vt-title">⚠ SYSTEM ALERT — INTRUSION DETECTED</span>
-        <span class="vt-warn">●</span>
-      </div>
-      <div class="virus-body">
-        <!-- Terminal output typed by JS -->
-        <div class="virus-terminal" id="virusTerminal"></div>
-
-        <div class="virus-sep"></div>
-
-        <div class="virus-cta" id="virusCta">
-          <p class="virus-headline">
-            <span class="prompt">&gt;&gt;</span> Une page secrète se cache dans ce portfolio.
-            <strong>Sois le premier à la retrouver.</strong>
-          </p>
-          <div class="virus-btns">
-            <button class="term-btn" id="virusSearch">[ CHERCHER ]</button>
-            <button class="term-btn term-btn--ghost" id="virusIgnore">[ IGNORER ]</button>
-          </div>
-        </div>
-      </div>
-      <p class="virus-countdown" id="virusCountdown">
-        Fermeture automatique dans <span id="virusSec">15</span>s
-      </p>
-    </div>
-  </div>
-
-  <!-- GLITCH TOAST -->
-  <div class="glitch-toast" id="glitchToast">>> La page secrète existe... cherche bien.</div>
-
-  <!-- FAKE POPUP 1 — Windows Defender -->
-  <div class="fake-popup fp-defender" id="popupDefender" style="top:90px;right:30px">
-    <div class="fp-titlebar">
-      <span class="fp-titlebar-icon">🛡</span>
-      <span class="fp-titlebar-title">Windows Security</span>
-      <button class="fp-close fp-closer" aria-label="Fermer">✕</button>
-    </div>
-    <div class="fp-body">
-      <div class="fp-def-header">
-        <span class="fp-def-shield">⚠️</span>
-        <div>
-          <p class="fp-def-title">Threat found</p>
-          <p class="fp-def-sub">Windows Defender has detected a threat on your PC</p>
-        </div>
-      </div>
-      <div class="fp-scan-row">
-        <span class="fp-scan-label">Scanning: C:\Users\visitor\AppData\Roaming\portfolio\hidden...</span>
-        <div class="fp-scan-bar"><div class="fp-scan-fill"></div></div>
-      </div>
-      <div class="fp-threat-item">
-        <span class="fp-threat-sev">Severe</span>
-        <span class="fp-threat-name">Trojan:HTML/Portfolio.Hidden.A</span>
-        <span class="fp-threat-path">C:\Users\visitor\AppData\Roaming\...</span>
-      </div>
-      <div class="fp-btns">
-        <button class="fp-btn primary fp-closer">Clean now</button>
-        <button class="fp-btn fp-closer">Ignore risk</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAKE POPUP 2 — Fake Antivirus -->
-  <div class="fake-popup fp-antivirus fp-centered" id="popupAntivirus">
-    <div class="fp-titlebar">
-      <span class="fp-titlebar-icon">☠</span>
-      <span class="fp-titlebar-title">SYSTEM PROTECTION ALERT</span>
-      <button class="fp-close fp-closer" aria-label="Fermer">✕</button>
-    </div>
-    <div class="fp-body">
-      <div class="fp-av-warning">
-        <p class="fp-av-count">3</p>
-        <p class="fp-av-label">CRITICAL THREATS DETECTED</p>
-      </div>
-      <div class="fp-scan-row">
-        <span class="fp-scan-label" style="color:#ff8899">Scanning system files...</span>
-        <div class="fp-av-bar"><div class="fp-av-fill"></div></div>
-      </div>
-      <p class="fp-av-desc">Your computer is at risk! Immediate action required to remove dangerous files detected in memory.</p>
-      <div class="fp-av-btns">
-        <button class="fp-btn danger fp-closer">REMOVE VIRUSES NOW!</button>
-        <button class="fp-btn fp-closer">Ignore</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAKE POPUP 3 — System Error -->
-  <div class="fake-popup fp-error" id="popupError" style="top:130px;left:25px">
-    <div class="fp-titlebar fp-tb-error">
-      <span class="fp-titlebar-icon">💀</span>
-      <span class="fp-titlebar-title">Critical System Error</span>
-      <button class="fp-close fp-closer" aria-label="Fermer">✕</button>
-    </div>
-    <div class="fp-body">
-      <div class="fp-err-row">
-        <span class="fp-err-icon">❌</span>
-        <div>
-          <p class="fp-err-title">system_security.dll stopped working</p>
-          <p class="fp-err-code">Error code: 0x0000DEAD · 0xC0000005</p>
-        </div>
-      </div>
-      <p class="fp-err-detail">A critical process encountered an unhandled exception and has been terminated. A hidden file may be responsible.</p>
-      <div class="fp-btns">
-        <button class="fp-btn fp-closer">OK</button>
-        <button class="fp-btn fp-closer">More Info</button>
-      </div>
-    </div>
-  </div>
 
   <!-- LOADER TERMINAL -->
   <div class="loader" id="loader">
@@ -207,29 +94,32 @@
   <!-- ══════════════ HERO ══════════════ -->
   <section class="hero" id="hero">
     <div class="hero-inner">
-      <div class="boot-block">
-        <p class="boot-line">root@portfolio:~$ <span class="boot-cmd">./init_developer.sh</span></p>
-        <p class="boot-line">Loading profile... <span class="ok">OK</span></p>
+      <div class="boot-block" aria-hidden="true">
+        <p class="boot-line">jibril@portfolio:~$ <span class="boot-cmd">whoami</span></p>
       </div>
       <div class="hero-title-wrap">
         <h1 class="hero-title">
           <span class="hero-line"><span class="hero-line-inner">JIBRIL</span></span>
           <span class="hero-line"><span class="hero-line-inner accent">FILALI.</span></span>
+          <span class="sr-only">, développeur web</span>
         </h1>
       </div>
-      <div class="typewriter-block">
-        <p class="typewriter-line"><span class="prompt">&gt;</span> <span id="typedText"></span><span class="cursor-blink">▮</span></p>
-      </div>
+      <p class="hero-lead typewriter-block">Développeur web. Je conçois des sites et des outils qui servent vraiment&nbsp;: du front soigné, du back qui tient la route.</p>
+      <ul class="hero-facts typewriter-block">
+        <li><span class="hero-fact-key">études</span> BUT MMI, 2<sup>e</sup> année · IUT de Troyes</li>
+        <li><span class="hero-fact-key">agence</span> Président de <a href="project-narukla.html">Narukla</a>, agence web étudiante</li>
+        <li><span class="hero-fact-key">projet</span> <a href="project-yuasbot.html">yuAs69Bots</a>, bot Discord de 210+ commandes</li>
+      </ul>
       <div class="hero-availability">
-        <span class="availability-dot"></span>
-        <span>SYSTEM ONLINE — session <span id="sessionTimer">00:00:00</span></span>
+        <span class="availability-dot" aria-hidden="true"></span>
+        <span>Cherche un stage pour 2027 · ouvert aux projets web</span>
       </div>
       <div class="hero-cta">
         <a href="projects.html" class="term-btn">[ Voir mes projets ]</a>
         <a href="contact.html"  class="term-btn term-btn--ghost">[ Me contacter ]</a>
       </div>
     </div>
-    <div class="hero-scroll">
+    <div class="hero-scroll" aria-hidden="true">
       <span>SCROLL</span>
       <div class="hero-scroll-line"></div>
     </div>
@@ -299,27 +189,44 @@
       <div class="cmd-header reveal-text">
         <span class="prompt">root@home:~$</span> ./show_portfolio.py --featured
       </div>
-      <a href="project-football.html" class="featured-link">
+      <a href="project-narukla.html" class="featured-link">
         <div class="project-item reveal-text">
           <div class="project-header-row">
             <span class="project-index">[ 01 ]</span>
             <span class="project-status-dot active"></span>
             <span class="project-status-label">DEPLOYED</span>
-            <span class="project-date">2025</span>
+            <span class="project-date">2026</span>
           </div>
-          <h3 class="project-name">&gt; Site Fan Football</h3>
-          <p class="project-desc">Top 50 des meilleurs clubs en Ligue des Champions et histoire du meilleur joueur du monde. Upload d'image, tableau dynamique, contact sécurisé.</p>
+          <h3 class="project-name">&gt; Narukla, agence web étudiante</h3>
+          <p class="project-desc">Président et développeur. J'ai monté le site de l'agence et notre espace de gestion interne (demandes clients, devis, planning de l'équipe).</p>
           <div class="project-tech">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Docker</span>
+            <span>Astro</span><span>Cloudflare</span><span>SQL (D1)</span><span>GitHub</span>
           </div>
           <span class="project-link-label">↗ Voir le projet</span>
+        </div>
+      </a>
+
+      <a href="project-yuasbot.html" class="featured-link">
+        <div class="project-item reveal-text">
+          <div class="project-header-row">
+            <span class="project-index">[ 02 ]</span>
+            <span class="project-status-dot"></span>
+            <span class="project-status-label">PAUSED</span>
+            <span class="project-date">2026</span>
+          </div>
+          <h3 class="project-name">&gt; yuAs69Bots, bot Discord</h3>
+          <p class="project-desc">Un seul bot en français pour remplacer les 3 ou 4 bots anglophones d'un serveur&nbsp;: modération par IA, tickets, niveaux, paiements et tableau de bord web.</p>
+          <div class="project-tech">
+            <span>Python</span><span>MongoDB</span><span>OAuth 2.0</span><span>API Mistral</span>
+          </div>
+          <span class="project-link-label">↗ Lire l'étude de cas</span>
         </div>
       </a>
 
       <a href="project-setupclaude.html" class="featured-link">
         <div class="project-item reveal-text">
           <div class="project-header-row">
-            <span class="project-index">[ 02 ]</span>
+            <span class="project-index">[ 03 ]</span>
             <span class="project-status-dot active"></span>
             <span class="project-status-label">DEPLOYED</span>
             <span class="project-date">2026</span>

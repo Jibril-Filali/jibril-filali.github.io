@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pf_booted')==='1')document.documentElement.classList.add('booted')}catch(e){}</script>
+  <title>Narukla, agence web étudiante · Jibril Filali</title>
+  <meta name="description" content="Narukla, agence web étudiante à Troyes : Jibril Filali en est le président et l'un des développeurs. Site de l'agence, espace de gestion interne et modèle de site client en Astro sur Cloudflare.">
+  <meta name="author" content="Jibril Filali">
+  <meta property="og:title" content="Narukla, agence web étudiante · Jibril Filali">
+  <meta property="og:description" content="Président et développeur de Narukla, agence web étudiante à Troyes : site de l'agence, espace de gestion interne, modèle de site client.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jibril-filali.page.gd/project-narukla.html">
+  <link rel="canonical" href="https://jibril-filali.page.gd/project-narukla.html">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- LOADER TERMINAL -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-lines">
+        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Initializing portfolio...</p>
+        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Loading modules... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Mounting filesystem... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Starting services... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Welcome, user.</p>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        <span class="loader-pct" id="loaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- MATRIX CANVAS -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- SCANLINE -->
+  <div class="scanline"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="prompt">~$</span>
+      <span class="logo-text">jibril_filali</span>
+      <span class="cursor-blink">▮</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html"    class="nav-link" data-index="01">./about</a></li>
+      <li><a href="projects.html" class="nav-link active" data-index="02">./projects</a></li>
+      <li><a href="skills.html"   class="nav-link" data-index="03">./skills</a></li>
+      <li><a href="contact.html"  class="nav-link" data-index="04">./contact</a></li>
+    </ul>
+    <button class="nav-terminal-btn" id="navTerminalBtn" title="Ouvrir le terminal [` ]">[>_]</button>
+    <button class="nav-sound-btn" id="soundToggle" title="Toggle matrix sound">[♪ OFF]</button>
+    <a href="contact.html" class="nav-cta">[ Contact ]</a>
+    <button class="nav-menu" id="navMenu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-content">
+      <a href="about.html"    class="mobile-link">./about</a>
+      <a href="projects.html" class="mobile-link">./projects</a>
+      <a href="skills.html"   class="mobile-link">./skills</a>
+      <a href="contact.html"  class="mobile-link">./contact</a>
+      <div class="mobile-menu-footer">
+        <a href="https://github.com/Jibril-Filali" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-wrap">
+    <section class="section" id="project-detail">
+      <div class="container">
+
+        <!-- RETOUR -->
+        <div class="project-back reveal-text">
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Retour aux projets ]</a>
+        </div>
+
+        <!-- HEADER -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./narukla/README.md
+        </div>
+
+        <div class="project-item reveal-text" style="cursor:default; margin-bottom:3rem">
+          <div class="project-header-row">
+            <span class="project-index">[ 01 ]</span>
+            <span class="project-status-dot active"></span>
+            <span class="project-status-label">DEPLOYED</span>
+            <span class="project-date">2026</span>
+          </div>
+          <h1 class="project-name">&gt; Narukla</h1>
+          <p class="project-desc">
+            Agence web étudiante lancée en octobre 2026 à Troyes, avec quatre associés à parts égales. Nous créons des sites vitrines et des identités visuelles pour les commerces, artisans et indépendants, puis nous les maintenons. J'en suis le <span class="highlight">président</span> et l'un des deux développeurs.
+          </p>
+          <div class="project-tech">
+            <span>Astro</span><span>JavaScript</span><span>Cloudflare Pages</span><span>Cloudflare Workers</span><span>SQL (D1)</span><span>Cloudflare Access</span><span>GitHub</span>
+          </div>
+        </div>
+
+        <!-- RÔLE -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./narukla/role.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Mon rôle</h2>
+          <div class="case-role">
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Président</p>
+              <ul class="features-list">
+                <li>Élu par les associés le 23 octobre 2026</li>
+                <li>Je signe pour l'agence et je mène les démarches de création de la société</li>
+                <li>Même part et même voix que les trois autres associés</li>
+              </ul>
+            </div>
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Développeur</p>
+              <ul class="features-list">
+                <li>Choix techniques décidés à deux avec l'autre développeur</li>
+                <li>Mise en place du projet, de l'organisation GitHub et des relectures de code</li>
+                <li>Outils internes de l'agence, du formulaire de contact au planning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- CE QUE J'AI FAIT -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> git log --author=jibril --oneline
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Ce que j'ai construit</h2>
+          <ul class="case-list">
+            <li><strong>Le site de l'agence, <a href="https://narukla.fr" target="_blank" rel="noopener">narukla.fr</a>.</strong> J'ai installé le projet Astro (gabarit commun, en-tête, pied de page), réalisé la page L'équipe et pris en charge l'accueil, le contact et les mentions légales. Le reste des pages est réparti entre les associés, à partir des maquettes de notre graphiste.</li>
+            <li><strong>Le passage de Netlify à Cloudflare Pages.</strong> Le site est hébergé sur Cloudflare depuis sa mise en ligne, le 1<sup>er</sup> novembre 2026&nbsp;: déploiement à chaque fusion sur la branche principale, en-têtes de sécurité et redirections gérés au même endroit.</li>
+            <li><strong>Un formulaire de contact qui ne perd rien.</strong> Piège à robots, limite d'envois par adresse IP, accusé de réception au client, copie de la demande dans notre espace de gestion et alerte de l'équipe sur Discord, sans le contenu du message.</li>
+            <li><strong>Notre espace de gestion privé.</strong> Une application Astro sur Cloudflare Workers, avec une base SQL (D1), accessible aux seuls associés via Cloudflare Access. On y lit les demandes reçues, on y répond aux clients, on y prépare les devis et on y suit le planning de la semaine. Seul le chef de projet peut valider une tâche&nbsp;: c'est vérifié côté serveur, pas seulement dans l'interface.</li>
+            <li><strong>Un modèle de site client réutilisable.</strong> Une base Astro prête à l'emploi (horaires, formulaire, mentions) pour livrer plus vite les sites de nos futurs clients.</li>
+          </ul>
+        </div>
+
+        <!-- MÉTHODE -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./narukla/methode.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Travailler à plusieurs</h2>
+          <ul class="case-list">
+            <li><strong>Relecture obligatoire.</strong> La branche principale est protégée&nbsp;: chaque changement passe par une demande de fusion relue par un autre associé.</li>
+            <li><strong>Sécurité dès le départ.</strong> Détection des secrets dans le code, alertes sur les dépendances, en-têtes de sécurité stricts sur le site.</li>
+            <li><strong>Rien d'inventé.</strong> Pas de faux clients, de faux avis ni de faux chiffres sur le site&nbsp;: la page Réalisations ne sera publiée qu'avec de vrais projets.</li>
+          </ul>
+        </div>
+
+        <!-- LIENS -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> open https://narukla.fr
+        </div>
+        <p class="about-p reveal-text">Les premiers sites clients de l'agence seront présentés ici dès leur mise en ligne.</p>
+        <div class="hero-cta reveal-text" style="margin-top:1.5rem; justify-content:flex-start; flex-wrap:wrap; gap:1rem">
+          <a href="https://narukla.fr" target="_blank" rel="noopener" class="term-btn">[ Visiter narukla.fr ]</a>
+          <a href="https://github.com/narukla/site-agence" target="_blank" rel="noopener" class="term-btn term-btn--ghost">[ Code du site sur GitHub ]</a>
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Retour aux projets ]</a>
+        </div>
+
+      </div>
+    </section>
+  </main><!-- /page-wrap -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">$ Navigation</p>
+          <nav class="footer-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Connect</p>
+          <div class="footer-socials">
+            <a href="https://github.com/Jibril-Filali" class="footer-social-link" target="_blank" rel="noopener">💻 GitHub</a>
+            <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" class="footer-social-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Quote</p>
+          <p class="footer-quote">"Make it work, make it right, make it fast." — Kent Beck</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-bottom-left"><span class="prompt">~$</span> Developed with ❤️ by Jibril Filali · 2026</p>
+        <div class="footer-bottom-right">
+          <span class="footer-online"><span class="availability-dot"></span> ONLINE</span>
+          <a href="easteregg.html" class="footer-secret">???</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MINI TERMINAL -->
+  <div class="mini-terminal" id="miniTerminal" aria-hidden="true">
+    <div class="mt-resize-handle" id="mtResizeHandle"></div>
+    <div class="mt-header">
+      <span class="mt-dots">
+        <span class="mt-dot" id="mtDotClose" style="background:#ff5f57" title="Fermer"></span>
+        <span class="mt-dot" id="mtDotMin"   style="background:#febc2e" title="Réduire"></span>
+        <span class="mt-dot" id="mtDotMax"   style="background:#28c840" title="Agrandir"></span>
+      </span>
+      <span class="mt-title">jibril@portfolio:~$</span>
+      <span class="mt-hint">[ ` ] ouvrir · drag pour redimensionner</span>
+      <button class="mt-fullscreen" id="mtFullscreen" title="Plein écran">[ ⛶ ]</button>
+      <button class="mt-close" id="mtClose">[ ✕ ]</button>
+    </div>
+    <div class="mt-output" id="mtOutput" data-lenis-prevent></div>
+    <div class="mt-input-row">
+      <span class="mt-prompt-inline">~$</span>
+      <input type="text" id="mtInput" class="mt-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top-btn" id="scrollTop">[ ↑ TOP ]</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>yuAs69Bots · Jibril Filali</title>
-  <meta name="description" content="Détail du projet yuAs69Bots : bot Discord communautaire francophone tout-en-un, modération IA contextuelle (Mistral), anti-raid, niveaux XP, tickets DM, monétisation Stripe et PayPal, dashboard web aiohttp + OAuth2 Discord. 8 mois de développement, 41 cogs, 150+ commandes slash.">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pf_booted')==='1')document.documentElement.classList.add('booted')}catch(e){}</script>
+  <title>yuAs69Bots, étude de cas · Jibril Filali</title>
+  <meta name="description" content="Étude de cas yuAs69Bots : bot Discord tout-en-un en français développé par Jibril Filali. Modération par IA (Mistral), tableau de bord web OAuth 2.0, paiements, 210+ commandes slash, Python et MongoDB.">
   <meta name="author" content="Jibril Filali">
   <meta property="og:title" content="yuAs69Bots · Jibril Filali">
-  <meta property="og:description" content="Bot Discord communautaire FR tout-en-un + dashboard web. Modération IA, anti-raid, niveaux XP, tickets, paiements, OAuth2. 41 cogs, 150+ commandes slash.">
+  <meta property="og:description" content="Étude de cas : bot Discord tout-en-un en français. Modération par IA, tableau de bord web, paiements, 210+ commandes slash.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jibril-filali.page.gd/project-yuasbot.html">
   <link rel="canonical" href="https://jibril-filali.page.gd/project-yuasbot.html">
@@ -101,97 +102,145 @@
 
         <div class="project-item reveal-text" style="cursor:default; margin-bottom:3rem">
           <div class="project-header-row">
-            <span class="project-index">[ 04 ]</span>
-            <span class="project-status-dot active"></span>
-            <span class="project-status-label">DEPLOYED</span>
+            <span class="project-index">[ 02 ]</span>
+            <span class="project-status-dot"></span>
+            <span class="project-status-label">PAUSED</span>
             <span class="project-date">2026</span>
           </div>
           <h1 class="project-name">&gt; yuAs69Bots</h1>
           <p class="project-desc">
-            Bot Discord FR tout-en-un. 8 mois de dev, 41 cogs, 150+ commandes slash, dashboard web pour configurer le bot sans toucher aux slash. L'idée de départ : remplacer MEE6, Dyno, Tickets Bot et Wick par un seul bot pensé en français, avec une vraie modération IA (pas juste des regex sur des mots interdits). Tourne en prod sur Render, monétisé via codes premium Stripe et PayPal.
+            Bot Discord tout-en-un, pensé en français. Un seul bot pour remplacer les trois ou quatre bots anglophones qu'un serveur cumule d'habitude&nbsp;: modération par IA, anti-raid, tickets, niveaux, salons vocaux temporaires, paiements et un tableau de bord web pour tout configurer. Projet personnel, conçu et développé seul de A à Z.
           </p>
           <div class="project-tech">
-            <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>aiohttp-jinja2</span><span>OAuth2</span><span>PyNaCl</span><span>Bootstrap 5</span><span>Jinja2</span><span>API Mistral</span><span>Stripe</span><span>PayPal</span><span>Sentry</span>
+            <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>API Mistral</span><span>St&#8203;ripe</span><span>Pa&#8203;yPal</span><span>Sentry</span><span>Render</span>
           </div>
         </div>
 
-        <!-- POURQUOI -->
+        <!-- CHIFFRES -->
         <div class="cmd-header reveal-text">
-          <span class="prompt">root@projects:~$</span> cat ./yuasbot/pourquoi.txt
+          <span class="prompt">root@projects:~$</span> wc -l ./yuasbot/**/*.py
         </div>
-        <div class="reveal-text" style="margin-bottom:3rem">
-          <p class="about-p">Sur les serveurs Discord FR, le problème c'est que tu dois cumuler 3 ou 4 bots anglophones pour avoir le minimum, et leur modération basée sur des listes de mots interdits se fait contourner en cinq minutes. Le verlan, l'argot, les fautes volontaires, rien n'est pris en compte. Et la moitié des fonctions qui servent vraiment sont derrière un paywall.</p>
-          <p class="about-p">yuAs69Bots, c'est ma réponse à ça. Un <span class="highlight">seul bot, en français, avec une modération IA</span> qui comprend le sens et pas juste les mots. Huit mois de dev pour arriver à quelque chose de stable en prod : 41 cogs, 150+ commandes slash, un mute progressif de 5 minutes à une semaine selon les récidives, des codes premium via webhooks Stripe et PayPal, et depuis ce mois-ci un dashboard web pour configurer le tout sans toucher aux slash commands.</p>
+        <div class="stats-row stats-row--4">
+          <div class="stat-item reveal-text">
+            <span class="stat-number" data-target="210">210+</span>
+            <span class="stat-label">commandes slash</span>
+          </div>
+          <div class="stat-item reveal-text">
+            <span class="stat-number" data-target="57" data-suffix="">57</span>
+            <span class="stat-label">modules (cogs)</span>
+          </div>
+          <div class="stat-item reveal-text">
+            <span class="stat-number">26&nbsp;700</span>
+            <span class="stat-label">lignes de Python</span>
+          </div>
+          <div class="stat-item reveal-text">
+            <span class="stat-number" data-target="184" data-suffix="">184</span>
+            <span class="stat-label">commits</span>
+          </div>
         </div>
+        <p class="case-note reveal-text">Chiffres mesurés sur le code source le 27 novembre 2026.</p>
 
-        <!-- FONCTIONNALITÉS + CONTEXTE -->
+        <!-- PROBLÈME -->
         <div class="cmd-header reveal-text">
-          <span class="prompt">root@projects:~$</span> cat ./yuasbot/features.txt
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/probleme.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Le problème</h2>
+          <p class="about-p">Sur un serveur Discord francophone, il faut cumuler trois ou quatre bots anglophones pour avoir l'essentiel (modération, tickets, niveaux, accueil). Leur modération repose sur des listes de mots interdits&nbsp;: le verlan, l'argot ou une faute volontaire suffisent à la contourner. Et une bonne partie des fonctions utiles est payante.</p>
         </div>
 
-        <div class="project-detail-cols reveal-text">
-          <div class="project-features" style="margin-top:0">
-            <p class="feature-title">$ Fonctionnalités</p>
-            <ul class="features-list">
-              <li>Modération IA contextuelle (Mistral, FR natif)</li>
-              <li>Mute progressif anti-récidive : 5min → 1 semaine</li>
-              <li>Anti-raid IA avec trust score à l'arrivée</li>
-              <li>Niveaux XP texte ET vocal (rare sur les bots FR)</li>
-              <li>Tickets DM bidirectionnels (DM bot ↔ thread staff)</li>
-              <li>Dashboard web pour config welcome / aimod / premium</li>
-              <li>Salons vocaux temporaires (join-to-create) + counters auto</li>
-              <li>Monétisation premium via codes redeem</li>
-            </ul>
+        <!-- SOLUTION -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/solution.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Ce que fait le bot</h2>
+          <div class="project-detail-cols">
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Modération et sécurité</p>
+              <ul class="features-list">
+                <li>Modération par IA (API Mistral) qui juge le sens du message, pas une liste de mots</li>
+                <li>Sanctions progressives en cas de récidive&nbsp;: de 5 minutes à une semaine</li>
+                <li>Anti-raid, anti-spam, anti-invitations, vérification des nouveaux membres</li>
+                <li>Avertissements, notes internes et journaux de modération</li>
+              </ul>
+            </div>
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Vie du serveur</p>
+              <ul class="features-list">
+                <li>Niveaux d'expérience à l'écrit et en vocal</li>
+                <li>Tickets de support par message privé, reliés à un fil du staff</li>
+                <li>Salons vocaux temporaires créés à la demande, supprimés quand ils se vident</li>
+                <li>Accueil, rôles par réaction, giveaways, suggestions, compteurs de membres</li>
+              </ul>
+            </div>
           </div>
-          <div class="project-features" style="margin-top:0">
-            <p class="feature-title">$ Contexte technique</p>
-            <ul class="features-list">
-              <li>Python côté bot + HTML/CSS/JS côté dashboard</li>
-              <li>41 cogs chargés dynamiquement au boot</li>
-              <li>MongoDB (motor, async) pour la persistance</li>
-              <li>aiohttp pour les webhooks Stripe/PayPal + sous-app dashboard</li>
-              <li>OAuth2 Discord (identify + guilds + applications.commands)</li>
-              <li>Sessions chiffrées via PyNaCl (libsodium), security headers stricts</li>
-              <li>Déployé sur Render (Python pinné à 3.11.9 via .python-version)</li>
-              <li>Monitoring crashes en prod via Sentry</li>
-            </ul>
+          <div class="project-detail-cols" style="margin-top:1.5rem">
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Tableau de bord web</p>
+              <ul class="features-list">
+                <li>Connexion avec son compte Discord (OAuth 2.0)</li>
+                <li>Réglages de l'accueil, de la modération IA et de l'offre premium sans taper de commande</li>
+                <li>Changements appliqués au bot en direct, sans redémarrage</li>
+              </ul>
+            </div>
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Offre premium</p>
+              <ul class="features-list">
+                <li>Paiement par St&#8203;ripe ou Pa&#8203;yPal, confirmé par webhook</li>
+                <li>Code d'activation envoyé à l'acheteur, à utiliser sur son serveur</li>
+                <li>Fonctions IA réservées au premium pour maîtriser le coût de l'API</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <!-- MISE À JOUR MAI 2026 -->
-        <div class="cmd-header reveal-text" style="margin-top:3rem">
-          <span class="prompt">root@projects:~$</span> cat ./yuasbot/CHANGELOG-mai-2026.md
+        <!-- STACK -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/stack.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Comment c'est construit</h2>
+          <ul class="case-list">
+            <li><strong>Python et discord.py</strong>&nbsp;: 57 modules indépendants (cogs) chargés au démarrage, un par fonctionnalité.</li>
+            <li><strong>MongoDB</strong> avec le pilote asynchrone motor&nbsp;: réglages par serveur, sanctions, niveaux, codes premium.</li>
+            <li><strong>aiohttp</strong>&nbsp;: un seul serveur web pour le tableau de bord, les webhooks de paiement et la page d'état. La signature des webhooks St&#8203;ripe est vérifiée à la main (HMAC SHA-256), sans SDK.</li>
+            <li><strong>OAuth 2.0 Discord</strong> et sessions chiffrées (PyNaCl) pour le tableau de bord.</li>
+            <li><strong>API Mistral</strong>&nbsp;: modération, réponses aux questions et traduction.</li>
+            <li><strong>Sentry</strong> pour remonter les erreurs en production, hébergement sur <strong>Render</strong>.</li>
+          </ul>
         </div>
 
-        <div class="reveal-text" style="margin-bottom:3rem">
-          <p class="about-p"><span class="highlight">Update mai 2026</span>. Grosse session : un dashboard web pour configurer le bot dans le navigateur, 4 nouvelles features, et tout ce qu'il faut côté sécu pour exposer un truc sur internet.</p>
+        <!-- CAPTURES -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> ls ./yuasbot/captures/
+        </div>
+        <div class="case-shots reveal-text">
+          <figure class="case-shot">
+            <img src="img/yuasbot/commandes-moderation.webp" width="640" height="639" loading="lazy" alt="Liste des commandes slash du bot dans Discord : addnote, anime, ascii, autodelete set, autodelete status, avatar, ban, baninfo, banlist, chacune avec sa description en français.">
+            <figcaption>Les commandes slash dans Discord, toutes décrites en français.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="img/yuasbot/commandes-sanctions.webp" width="640" height="293" loading="lazy" alt="Commandes de sanction du bot dans Discord : tempban, tempmute et timeout, avec leur description.">
+            <figcaption>Les sanctions temporaires, levées automatiquement à l'échéance.</figcaption>
+          </figure>
+        </div>
 
-          <p class="feature-title" style="margin-top:2rem">$ 1. Dashboard web</p>
-          <p class="about-p">Le plus gros morceau. Une vraie interface web où les admins configurent le bot sans utiliser de slash commands. Front en HTML/CSS + Bootstrap, back en Python, connexion via OAuth Discord. Trois onglets par serveur : message d'accueil, modération IA, premium. Quand un admin change un réglage, le bot l'applique direct, sans redémarrer.</p>
-
-          <p class="feature-title" style="margin-top:2rem">$ 2. /joinall et /quitall</p>
-          <p class="about-p">Deux commandes que je suis le seul à pouvoir utiliser. Elles permettent d'ajouter ou de retirer en masse des utilisateurs sur un serveur. Pratique pour gérer mon réseau de bots et de serveurs.</p>
-
-          <p class="feature-title" style="margin-top:2rem">$ 3. Compteurs en direct</p>
-          <p class="about-p">Des salons vocaux verrouillés en haut du serveur qui affichent les stats (membres, bots, rôles, boosts, etc.) et se mettent à jour tout seuls.</p>
-
-          <p class="feature-title" style="margin-top:2rem">$ 4. Salons vocaux temporaires</p>
-          <p class="about-p">Tu rejoins un salon spécial, le bot t'en crée un perso où t'es admin, et ça se supprime tout seul quand il y a plus personne. Tu peux renommer, kick, verrouiller, transférer l'ownership.</p>
-
-          <p class="feature-title" style="margin-top:2rem">$ 5. Sécurité du dashboard</p>
-          <p class="about-p">Le dashboard est exposé sur internet, donc il fallait sérieusement le sécuriser. J'ai mis en place les bons headers HTTP, des cookies sécurisés contre les attaques classiques (clickjacking, vol de session), et une limite de 10 tentatives par heure sur l'activation des codes premium pour éviter le bruteforce.</p>
-
-          <p class="feature-title" style="margin-top:2rem">$ 6. Faire découvrir le dashboard</p>
-          <p class="about-p">Personne ira sur un dashboard si on le lui dit pas. J'ai ajouté plusieurs points d'entrée : une commande dédiée, un bouton sur la page status du bot, et un DM automatique au propriétaire d'un serveur quand le bot le rejoint.</p>
-
-          <p class="feature-title" style="margin-top:2rem">$ 7. Doc et marketing</p>
-          <p class="about-p">PDF de 20 pages mis à jour avec les nouvelles features, et 3 scripts vidéo prêts à filmer (TikTok, demo, YouTube).</p>
-
-          <p class="about-p" style="margin-top:2rem; opacity:0.75"># La galère du moment : un changement de version de Python sur Render (l'hébergeur) a cassé la lib qui chiffre les cookies du dashboard. J'ai dû figer la version de Python utilisée et changer de lib de chiffrement.</p>
+        <!-- DIFFICULTÉS -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/lecons.md
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Difficultés et ce que j'en retiens</h2>
+          <ul class="case-list">
+            <li><strong>Sécuriser un service exposé sur Internet.</strong> Le tableau de bord envoie des en-têtes de sécurité stricts (CSP, HSTS, anti-clickjacking), ses cookies sont chiffrés et limités au site, et l'activation des codes premium est limitée à 10 essais par heure contre la force brute.</li>
+            <li><strong>Une mise à jour de l'hébergeur qui casse tout.</strong> Un changement de version de Python sur Render a cassé la bibliothèque qui chiffrait les cookies. J'ai figé la version de Python et changé de bibliothèque&nbsp;: depuis, je fixe toujours les versions en production.</li>
+            <li><strong>Le coût de l'IA.</strong> Chaque appel à Mistral coûte. Les fonctions IA sont donc réservées au premium, avec un délai entre deux questions par utilisateur.</li>
+          </ul>
         </div>
 
         <!-- EXTRAIT DE CODE -->
-        <div class="cmd-header reveal-text" style="margin-top:3rem">
+        <div class="cmd-header reveal-text">
           <span class="prompt">root@projects:~$</span> cat ./yuasbot/cogs/aimod.py
         </div>
 
@@ -325,30 +374,14 @@ _CSP = (
           </div>
         </div>
 
-        <!-- APERÇU -->
+        <!-- STATUT + LIENS -->
         <div class="cmd-header reveal-text" style="margin-top:3rem">
-          <span class="prompt">root@projects:~$</span> ls ./yuasbot/screenshots/
+          <span class="prompt">root@projects:~$</span> systemctl status yuasbot
         </div>
-
-        <div class="project-screen-wrap reveal-text">
-          <div class="project-browser-bar">
-            <span class="dot dot--red"></span>
-            <span class="dot dot--yellow"></span>
-            <span class="dot dot--green"></span>
-            <span class="browser-url">discord.gg/6RzwPAtFvq</span>
-          </div>
-          <div class="project-screen-placeholder">
-            <span class="c-comment">[ un bot Discord ne se voit pas en screenshot — viens le tester en live ]</span>
-            <a href="https://discord.gg/6RzwPAtFvq" target="_blank" rel="noopener">&gt; Rejoindre le serveur officiel</a>
-          </div>
-        </div>
-
-        <!-- LIENS -->
-        <div class="hero-cta reveal-text" style="margin-top:3rem; justify-content:flex-start; flex-wrap:wrap; gap:1rem">
-          <a href="https://discord.gg/6RzwPAtFvq" target="_blank" rel="noopener" class="term-btn">[ Rejoindre le Discord ]</a>
-          <a href="https://yuasbot.onrender.com/dashboard/" target="_blank" rel="noopener" class="term-btn">[ Ouvrir le Dashboard ]</a>
-          <a href="fichier/yuAs69Bots-Documentation.pdf" target="_blank" rel="noopener" class="term-btn term-btn--ghost">[ Documentation (PDF) ]</a>
-          <a href="https://yuasbot.onrender.com/" target="_blank" rel="noopener" class="term-btn term-btn--ghost">[ Status du bot ]</a>
+        <p class="about-p reveal-text">Le bot est actuellement en pause&nbsp;: son hébergement est suspendu, le tableau de bord n'est donc plus accessible. Le code, la documentation et le serveur Discord officiel restent disponibles.</p>
+        <div class="hero-cta reveal-text" style="margin-top:1.5rem; justify-content:flex-start; flex-wrap:wrap; gap:1rem">
+          <a href="fichier/yuAs69Bots-Documentation.pdf" target="_blank" rel="noopener" class="term-btn">[ Documentation (PDF) ]</a>
+          <a href="https://discord.gg/6RzwPAtFvq" target="_blank" rel="noopener" class="term-btn term-btn--ghost">[ Serveur Discord officiel ]</a>
           <a href="projects.html" class="term-btn term-btn--ghost">[ ← Retour aux projets ]</a>
         </div>
 

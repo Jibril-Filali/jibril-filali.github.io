@@ -2,10 +2,12 @@
    PORTFOLIO 4.2 — SCRIPT.JS (shared, multi-page)
    ═══════════════════════════════════════════════════════ */
 
-gsap.registerPlugin(ScrollTrigger);
-
 const reduced   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isHome    = ['', 'index.html'].includes(window.location.pathname.split('/').pop());
+// Version anglaise : pages dans /en/, même script
+const EN        = document.documentElement.lang === 'en';
+const ROOT      = EN ? '../' : '';
+const t         = (fr, en) => (EN ? en : fr);
 
 /* ─────────────────────────────────────
    MATRIX RAIN
@@ -52,7 +54,10 @@ function initLoader() {
   const pct    = document.getElementById('loaderPct');
   if (!loader) { initAll(); return; }
 
-  if (reduced) { loader.classList.add('hidden'); initAll(); return; }
+  // Animation de démarrage : une seule fois par visite, pas à chaque page
+  let booted = false;
+  try { booted = sessionStorage.getItem('pf_booted') === '1'; sessionStorage.setItem('pf_booted', '1'); } catch (e) {}
+  if (reduced || booted) { loader.classList.add('hidden'); initAll(); return; }
 
   initMatrixRain();
 
@@ -99,9 +104,6 @@ function initAll() {
   initPageTransitions();
   if (isHome) initHero();
   if (isHome) initTypewriter();
-  if (isHome) initVirusOverlay();
-  if (isHome) initFakePopups();
-  if (isHome) initScreenTear();
   if (isHome) initHeroParallax();
   if (isHome) initHeroScrollParallax();
   if (isHome) initTicker();
@@ -134,7 +136,7 @@ function setActiveNav() {
    CURSOR VERT
 ───────────────────────────────────── */
 function initCursor() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (reduced || window.matchMedia('(pointer: coarse)').matches) return;
   const cursor   = document.getElementById('cursor');
   const follower = document.getElementById('cursorFollower');
   if (!cursor || !follower) return;
@@ -292,8 +294,10 @@ function animateSkillBlocks() {
 ───────────────────────────────────── */
 function initCounters() {
   document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+    // La valeur finale est déjà écrite dans le HTML : l'animation n'est qu'un bonus
     const target = parseInt(el.dataset.target);
-    const suffix = el.hasAttribute('data-nosuffix') ? '' : '+';
+    const suffix = el.dataset.suffix ?? (el.hasAttribute('data-nosuffix') ? '' : '+');
+    if (reduced) return;
     let anim, scanInterval;
     const run = () => {
       if (anim) anim.kill();
@@ -311,13 +315,7 @@ function initCounters() {
         });
       }, 520);
     };
-    ScrollTrigger.create({
-      trigger: el, start: 'top 85%', end: 'top 15%',
-      toggleActions: 'play none play reverse',
-      onEnter:     run,
-      onEnterBack: run,
-      onLeaveBack: () => { clearInterval(scanInterval); if (anim) anim.kill(); el.textContent = '0' + suffix; },
-    });
+    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: run });
   });
 }
 
@@ -385,135 +383,6 @@ function initScrollTop() {
 }
 
 /* ─────────────────────────────────────
-   VIRUS OVERLAY (index.html only)
-───────────────────────────────────── */
-function initVirusOverlay() {
-  const overlay  = document.getElementById('virusOverlay');
-  const box      = document.getElementById('virusBox');
-  const terminal = document.getElementById('virusTerminal');
-  const cta      = document.getElementById('virusCta');
-  const ignoreBtn = document.getElementById('virusIgnore');
-  const cdBar    = document.getElementById('virusCountdown');
-  const secEl    = document.getElementById('virusSec');
-  if (!overlay || !terminal) return;
-
-  // Show only once per session
-  if (sessionStorage.getItem('virus_shown')) return;
-
-  // Script des lignes à taper
-  const script = [
-    { text: 'root@portfolio:~$ ./intrusion_scan.sh',  cls: '',     pause: 500  },
-    { text: '[0.001] Scanning portfolio filesystem...', cls: '',     pause: 280  },
-    { text: '[0.112] Core modules loaded......... OK', cls: '',     pause: 250  },
-    { text: '[0.287] Public files indexed........ OK', cls: '',     pause: 260  },
-    { text: '[0.412] !! WARNING — Anomaly detected !!', cls: 'warn', pause: 400, effect: 'flash' },
-    { text: '[0.534] >> Hidden file: [CRYPTÉ].html',   cls: 'found', pause: 380  },
-    { text: '[0.689] Access level required: ELEVATED', cls: 'warn', pause: 320  },
-    { text: '[0.891] !! CRITICAL — File not in sitemap !!!', cls: 'crit', pause: 0, effect: 'shake' },
-  ];
-
-  let countdownTimer;
-
-  function dismiss() {
-    sessionStorage.setItem('virus_shown', '1');
-    clearInterval(countdownTimer);
-    overlay.classList.remove('show');
-    overlay.classList.add('hiding');
-  }
-
-  function startCountdown(sec) {
-    if (cdBar) cdBar.style.display = 'block';
-    let left = sec;
-    countdownTimer = setInterval(() => {
-      left--;
-      if (secEl) secEl.textContent = left;
-      if (left <= 0) { clearInterval(countdownTimer); dismiss(); }
-    }, 1000);
-  }
-
-  // Type a single line character by character
-  function typeLine(lineEl, text, speed, onDone) {
-    let i = 0;
-    // blinking cursor at end
-    const cursor = document.createElement('span');
-    cursor.className = 'vt-blinkcursor';
-    cursor.textContent = '▮';
-    lineEl.appendChild(cursor);
-
-    function tick() {
-      if (i < text.length) {
-        cursor.insertAdjacentText('beforebegin', text[i++]);
-        setTimeout(tick, speed + Math.random() * 8);
-      } else {
-        cursor.remove();
-        if (onDone) onDone();
-      }
-    }
-    tick();
-  }
-
-  // Run all lines sequentially then show CTA
-  function runScript(index) {
-    if (index >= script.length) {
-      // All done — show CTA + countdown
-      setTimeout(() => {
-        cta.classList.add('show');
-        if (secEl) secEl.textContent = 15;
-        startCountdown(15);
-      }, 500);
-      return;
-    }
-
-    const item   = script[index];
-    const lineEl = document.createElement('p');
-    lineEl.className = 'vt-line' + (item.cls ? ' ' + item.cls : '');
-    terminal.appendChild(lineEl);
-
-    // Speed: normal lines 11ms, warning/crit lines 14ms (more tension)
-    const speed = item.cls === 'crit' || item.cls === 'warn' ? 14 : 11;
-
-    typeLine(lineEl, item.text, speed, () => {
-      // Visual effects on certain lines
-      if (item.effect === 'flash' && box) {
-        box.classList.add('flash-red');
-        box.addEventListener('animationend', () => box.classList.remove('flash-red'), { once: true });
-      }
-      if (item.effect === 'shake' && box) {
-        box.classList.add('glitch-shake');
-        box.addEventListener('animationend', () => box.classList.remove('glitch-shake'), { once: true });
-      }
-      setTimeout(() => runScript(index + 1), item.pause + 150);
-    });
-  }
-
-  // Show overlay after a short breath (hero already visible)
-  setTimeout(() => {
-    overlay.classList.add('show');
-    // Start typing after overlay fade-in
-    setTimeout(() => runScript(0), 600);
-  }, 1200);
-
-  // Dismiss controls
-  if (ignoreBtn) ignoreBtn.addEventListener('click', dismiss);
-
-  // CHERCHER → stay on page, show toast hint, don't redirect
-  const searchBtn = document.getElementById('virusSearch');
-  if (searchBtn) {
-    searchBtn.addEventListener('click', () => {
-      dismiss();
-      setTimeout(() => {
-        const toast = document.getElementById('glitchToast');
-        if (!toast) return;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3500);
-      }, 400);
-    });
-  }
-
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
-}
-
-/* ─────────────────────────────────────
    RIPPLE EFFECT
 ───────────────────────────────────── */
 function initRipple() {
@@ -542,76 +411,6 @@ function initRipple() {
       ripple.addEventListener('animationend', () => ripple.remove());
     });
   });
-}
-
-/* ─────────────────────────────────────
-   FAKE POPUPS
-───────────────────────────────────── */
-function initFakePopups() {
-  const schedule = [
-    { id: 'popupDefender',  delay: 8000  },
-    { id: 'popupError',     delay: 15000 },
-    { id: 'popupAntivirus', delay: 22000 },
-  ];
-
-  schedule.forEach(({ id, delay }) => {
-    setTimeout(() => {
-      const popup = document.getElementById(id);
-      if (!popup) return;
-      popup.classList.add('show');
-      new Set(popup.querySelectorAll('.fp-closer')).forEach(btn => {
-        btn.addEventListener('click', () => {
-          popup.classList.add('hiding');
-          setTimeout(() => popup.classList.remove('show', 'hiding'), 280);
-          if (id === 'popupAntivirus') spawnCascadePopups();
-        }, { once: true });
-      });
-    }, delay);
-  });
-}
-
-function spawnCascadePopups() {
-  const waves = [
-    { title: '⚠ Security Alert',   body: 'Unauthorized access attempt blocked on port 443!', bg: '#fff',    top: '65%', left: '12%'  },
-    { title: '🔴 Virus Detected',   body: 'THREAT: Trojan.Portfolio.EasterEgg — Remove now?',  bg: '#fff5f5', top: '28%', right: '8%'  },
-    { title: '⚠ System Warning',   body: 'Memory usage: 97% — system unstable. Page hidden in RAM.', bg: '#fffde7', top: '72%', right: '18%' },
-  ];
-
-  waves.forEach((d, i) => {
-    setTimeout(() => {
-      const popup = document.createElement('div');
-      popup.className = 'fake-popup fp-cascade';
-      popup.style.cssText = `top:${d.top};left:${d.left||'auto'};right:${d.right||'auto'};background:${d.bg};z-index:88890`;
-      popup.innerHTML = `
-        <div class="fp-titlebar">
-          <span class="fp-titlebar-title">${d.title}</span>
-          <button class="fp-close" style="cursor:pointer!important" onclick="this.closest('.fake-popup').classList.add('hiding');setTimeout(()=>this.closest('.fake-popup').remove(),280)">✕</button>
-        </div>
-        <div class="fp-body">
-          <p style="font-size:11px;color:#333;margin:0 0 10px">${d.body}</p>
-          <div class="fp-btns">
-            <button class="fp-btn primary" style="cursor:pointer!important" onclick="this.closest('.fake-popup').classList.add('hiding');setTimeout(()=>this.closest('.fake-popup').remove(),280)">OK</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(popup);
-      requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('show')));
-    }, i * 700);
-  });
-}
-
-/* ─────────────────────────────────────
-   SCREEN TEAR (random)
-───────────────────────────────────── */
-function initScreenTear() {
-  const wrap = document.querySelector('.page-wrap') || document.querySelector('.hero');
-  if (!wrap || reduced) return;
-  setInterval(() => {
-    if (Math.random() < 0.12) {
-      wrap.classList.add('tearing');
-      wrap.addEventListener('animationend', () => wrap.classList.remove('tearing'), { once: true });
-    }
-  }, 4000);
 }
 
 /* ─────────────────────────────────────
@@ -783,14 +582,21 @@ function initMiniTerminal() {
       '  <span class="mt-green">clear</span>           — Clear terminal',
     ].join('\n'),
 
-    whoami: () => [
+    whoami: () => t([
       '<span class="mt-green">jibril_filali</span>',
-      '  Formation : BUT MMI — IUT de Troyes (1ère année)',
-      '  Aime      : le code, le design, et quand les deux marchent bien ensemble',
-      '  Status    : <span class="mt-green">● EN FORMATION</span> — cherche un stage pour 2027',
-      '  Stack     : HTML · CSS · JS · PHP · Python · SQL · Java · Docker',
+      '  Formation : BUT MMI, 2e année · IUT de Troyes',
+      '  Agence    : président de Narukla, agence web étudiante',
+      '  Status    : <span class="mt-green">● cherche un stage pour 2027</span>',
+      '  Stack     : HTML · CSS · JS · Astro · PHP · Python · SQL · MongoDB',
       '  Lieu      : Troyes / Lyon',
-    ].join('\n'),
+    ], [
+      '<span class="mt-green">jibril_filali</span>',
+      '  Studies   : BUT MMI (web & multimedia degree), 2nd year · IUT de Troyes',
+      '  Agency    : president of Narukla, a student web agency',
+      '  Status    : <span class="mt-green">● looking for an internship in 2027</span>',
+      '  Stack     : HTML · CSS · JS · Astro · PHP · Python · SQL · MongoDB',
+      '  Location  : Troyes / Lyon, France',
+    ]).join('\n'),
 
     ls: () => [
       '<span class="mt-dim">total 5 pages</span>',
@@ -829,12 +635,12 @@ function initMiniTerminal() {
 
     projects: () => [
       '<span class="mt-dim">ls ./projects/</span>',
-      '  <span class="mt-green">[01]</span> Site Fan Football       — HTML/CSS/JS/PHP/Docker    <span class="mt-dim">2025</span>',
-      '  <span class="mt-green">[02]</span> SetupClaude             — HTML/CSS/JS/API Anthropic <span class="mt-dim">2026</span>',
-      '  <span class="mt-green">[03]</span> L\'Atelier du Détail     — HTML/CSS/JS/Java/Spring   <span class="mt-dim">2026</span>',
-      '  <span class="mt-green">[04]</span> Portfolio v4.2          — JS/GSAP/CSS3              <span class="mt-dim">2026</span>',
-      '  <span class="mt-dim">[05]</span> <span class="mt-dim">???                     — COMING SOON</span>',
-      '  \u2192 <span class="mt-white">open projects</span> pour voir tous les projets',
+      '  <span class="mt-green">[01]</span> Narukla                 — Astro/Cloudflare/SQL      <span class="mt-dim">2026</span>',
+      '  <span class="mt-green">[02]</span> yuAs69Bots              — Python/MongoDB/OAuth 2.0  <span class="mt-dim">2026</span>',
+      '  <span class="mt-green">[03]</span> SetupClaude             — HTML/CSS/JS/API Anthropic <span class="mt-dim">2026</span>',
+      '  <span class="mt-green">[04]</span> L\'Atelier du Détail     — HTML/CSS/JS/Java/Spring   <span class="mt-dim">2026</span>',
+      '  <span class="mt-green">[05]</span> Site Fan Football       — HTML/CSS/JS/PHP/Docker    <span class="mt-dim">2025</span>',
+      '  \u2192 <span class="mt-white">open projects</span> ' + t('pour voir tous les projets', 'to see every project'),
     ].join('\n'),
 
     contact: () => [
@@ -842,8 +648,8 @@ function initMiniTerminal() {
       '  Mail     : jibril.filali@etudiant.univ-reims.fr',
       '  GitHub   : <span class="mt-green">github.com/Jibril-Filali</span>',
       '  LinkedIn : <span class="mt-green">linkedin.com/in/jibril-filali-59b02b390</span>',
-      '  <span class="mt-dim">→</span> <span class="mt-white">open contact</span> pour m\'écrire directement',
-      '  Status   : <span class="mt-green">● dispo pour un stage à partir de 2027</span>',
+      '  <span class="mt-dim">→</span> <span class="mt-white">open contact</span> ' + t('pour m\'écrire directement', 'to write to me'),
+      '  Status   : <span class="mt-green">● ' + t('cherche un stage pour 2027', 'looking for an internship in 2027') + '</span>',
     ].join('\n'),
 
     indice: () => [
@@ -853,13 +659,13 @@ function initMiniTerminal() {
       '  Mon nom est compose de deux mots anglais :',
       '      le premier designe une fete religieuse du printemps,',
       '      le second, ce que les poules pondent.',
-      '  Les popups qui t\'ont rendu visite ont murmuré mon prenom.',
+      '  Ajoute .html au bout, et tu me trouveras.',
       '<span class="mt-dim">─────────────────────────────────────────</span>',
     ].join('\n'),
 
     date: () => {
       const now = new Date();
-      return `${now.toLocaleDateString('fr-FR', { weekday:'long', year:'numeric', month:'long', day:'numeric' })} — ${now.toLocaleTimeString('fr-FR')}`;
+      return `${now.toLocaleDateString(t('fr-FR', 'en-GB'), { weekday:'long', year:'numeric', month:'long', day:'numeric' })} — ${now.toLocaleTimeString(t('fr-FR', 'en-GB'))}`;
     },
 
     clear: () => { output.innerHTML = ''; return null; },
@@ -887,15 +693,15 @@ function initMiniTerminal() {
     hire: () => [
       '<span class="mt-green">[ OFFER RECEIVED ]</span>',
       '  Processing request: sudo hire jibril...',
-      '  Checking availability: <span class="mt-green">● DISPONIBLE — stage 2027</span>',
+      '  Checking availability: <span class="mt-green">● ' + t('DISPONIBLE — stage 2027', 'AVAILABLE — 2027 internship') + '</span>',
       '  Stack match:          <span class="mt-green">✓ 97% compatible</span>',
       '  Response time:        <span class="mt-green">fast</span>',
-      '  → <span class="mt-white">open contact</span> pour envoyer une offre.',
+      '  → <span class="mt-white">open contact</span> ' + t('pour envoyer une offre.', 'to send an offer.'),
     ].join('\n'),
 
     cv: () => {
-      window.open('fichier/CV%20JIBRIL%20FILALI.pdf', '_blank');
-      return '<span class="mt-dim">→ Ouverture du CV en PDF...</span>';
+      window.open(ROOT + 'fichier/CV%20JIBRIL%20FILALI.pdf', '_blank');
+      return '<span class="mt-dim">→ ' + t('Ouverture du CV en PDF...', 'Opening CV (PDF)...') + '</span>';
     },
 
     github: () => {
@@ -1436,7 +1242,7 @@ function initIdleMode() {
       idle = true;
       canvas.style.opacity = '0.3';
       canvas.style.transition = 'opacity 4s';
-      showToast('[ IDLE MODE ] — bougez pour revenir');
+      showToast(t('[ IDLE MODE ] — bougez pour revenir', '[ IDLE MODE ] — move to come back'));
     }, 18000);
   }
   ['mousemove','keydown','scroll','click','touchstart'].forEach(ev => {
@@ -1572,4 +1378,10 @@ function initProjectFilter() {
 /* ─────────────────────────────────────
    DÉMARRAGE
 ───────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', initLoader);
+// Sans GSAP (CDN bloqué ou hors ligne), on garde le site lisible sans animations
+if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+  document.documentElement.classList.remove('js');
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+  document.addEventListener('DOMContentLoaded', initLoader);
+}

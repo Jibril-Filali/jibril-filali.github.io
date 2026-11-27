@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pf_booted')==='1')document.documentElement.classList.add('booted')}catch(e){}</script>
   <title>Projets · Jibril Filali</title>
-  <meta name="description" content="Projets de Jibril Filali : site fan football, SetupClaude (guide IA + terminal intégré), L'Atelier du Détail (e-commerce fictif), yuAs69Bots (bot Discord FR + dashboard web aiohttp avec modération IA). HTML, CSS, JavaScript, Java, Spring Boot, Python, MongoDB, aiohttp, OAuth 2.0, API Anthropic, IA Mistral.">
+  <meta name="description" content="Projets de Jibril Filali : Narukla (agence web étudiante, site et espace de gestion), yuAs69Bots (bot Discord avec modération IA), SetupClaude, L'Atelier du Détail et un site fan de football.">
   <meta name="author" content="Jibril Filali">
   <meta property="og:title" content="Projets · Jibril Filali">
-  <meta property="og:description" content="Projets de Jibril Filali : site fan football, SetupClaude, L'Atelier du Détail, yuAs69Bots (bot Discord communautaire FR).">
+  <meta property="og:description" content="Narukla, yuAs69Bots, SetupClaude, L'Atelier du Détail : les projets de Jibril Filali, développeur web.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jibril-filali.page.gd/projects.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Projets · Jibril Filali">
-  <meta name="twitter:description" content="Projets HTML, CSS, JavaScript, PHP, Java, Python, MongoDB, API Anthropic, IA Mistral de Jibril Filali.">
+  <meta name="twitter:description" content="Les projets de Jibril Filali : Narukla, yuAs69Bots, SetupClaude et plus.">
   <link rel="canonical" href="https://jibril-filali.page.gd/projects.html">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +101,7 @@
         <!-- BARRE DE FILTRE -->
         <div class="filter-bar" id="projectFilterBar">
           <button class="filter-btn active" data-filter="all">Tout</button>
+          <button class="filter-btn" data-filter="astro">Astro</button>
           <button class="filter-btn" data-filter="html">HTML</button>
           <button class="filter-btn" data-filter="css">CSS</button>
           <button class="filter-btn" data-filter="javascript">JavaScript</button>
@@ -108,36 +110,66 @@
           <button class="filter-btn" data-filter="java">Java</button>
           <button class="filter-btn" data-filter="python">Python</button>
           <button class="filter-btn" data-filter="mongodb">MongoDB</button>
+          <button class="filter-btn" data-filter="sql">SQL</button>
         </div>
 
         <div class="projects-list">
 
-          <!-- PROJET 01 -->
+          <!-- NARUKLA -->
           <div class="project-item-wrap">
-            <a href="project-football.html" class="project-item" data-tech="html css javascript php docker">
+            <a href="project-narukla.html" class="project-item" data-tech="astro javascript sql">
               <div class="project-header-row">
                 <span class="project-index">[ 01 ]</span>
                 <span class="project-status-dot active"></span>
                 <span class="project-status-label">DEPLOYED</span>
-                <span class="project-date">2025</span>
+                <span class="project-date">2026</span>
               </div>
-              <h3 class="project-name">&gt; Site Fan Football</h3>
+              <h3 class="project-name">&gt; Narukla, agence web étudiante</h3>
               <p class="project-desc">
-                Site qui retranscrit le top 50 des meilleurs clubs en Ligue des Champions et l'histoire du meilleur joueur du monde.
+                L'agence web que je préside, avec trois autres associés. J'ai posé les bases techniques du site de l'agence et développé notre espace de gestion interne&nbsp;: demandes reçues, réponses aux clients, devis et planning de l'équipe.
               </p>
               <div class="project-tech">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Docker</span>
+                <span>Astro</span><span>JavaScript</span><span>Cloudflare Pages</span><span>Cloudflare Workers</span><span>SQL (D1)</span><span>GitHub</span>
+              </div>
+              <div class="project-features">
+                <p class="feature-title">$ Mon rôle :</p>
+                <ul class="features-list">
+                  <li>Président de l'agence et l'un de ses deux développeurs</li>
+                  <li>Mise en place du projet Astro et de l'organisation GitHub</li>
+                  <li>Espace de gestion privé protégé par Cloudflare Access</li>
+                  <li>Modèle de site réutilisable pour les futurs clients</li>
+                </ul>
+              </div>
+              <span class="project-link-label">↗ Voir le projet</span>
+            </a>
+          </div>
+
+          <!-- YUASBOT -->
+          <div class="project-item-wrap">
+            <a href="project-yuasbot.html" class="project-item" data-tech="python mongodb html css javascript">
+              <div class="project-header-row">
+                <span class="project-index">[ 02 ]</span>
+                <span class="project-status-dot"></span>
+                <span class="project-status-label">PAUSED</span>
+                <span class="project-date">2026</span>
+              </div>
+              <h3 class="project-name">&gt; yuAs69Bots, bot Discord</h3>
+              <p class="project-desc">
+                Bot Discord tout-en-un en français&nbsp;: un seul bot pour remplacer les trois ou quatre bots anglophones d'un serveur. 210+ commandes slash, modération par IA (Mistral), tableau de bord web avec connexion Discord et paiements St&#8203;ripe et Pa&#8203;yPal.
+              </p>
+              <div class="project-tech">
+                <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>API Mistral</span><span>St&#8203;ripe</span><span>Pa&#8203;yPal</span>
               </div>
               <div class="project-features">
                 <p class="feature-title">$ Fonctionnalités clés :</p>
                 <ul class="features-list">
-                  <li>Upload / Remove image</li>
-                  <li>Tableau dynamique trié</li>
-                  <li>Page contact sécurisée</li>
-                  <li>Interactions utilisateur complètes</li>
+                  <li>Modération par IA qui comprend le sens, sanctions progressives</li>
+                  <li>Tableau de bord web pour tout régler sans commande</li>
+                  <li>Tickets, niveaux écrit et vocal, salons vocaux temporaires</li>
+                  <li>Offre premium payée par webhook St&#8203;ripe ou Pa&#8203;yPal</li>
                 </ul>
               </div>
-              <span class="project-link-label">↗ Voir le projet</span>
+              <span class="project-link-label">↗ Lire l'étude de cas</span>
             </a>
           </div>
 
@@ -145,7 +177,7 @@
           <div class="project-item-wrap">
             <a href="project-setupclaude.html" class="project-item" data-tech="html css javascript anthropic">
               <div class="project-header-row">
-                <span class="project-index">[ 02 ]</span>
+                <span class="project-index">[ 03 ]</span>
                 <span class="project-status-dot active"></span>
                 <span class="project-status-label">DEPLOYED</span>
                 <span class="project-date">2026</span>
@@ -174,7 +206,7 @@
           <div class="project-item-wrap">
             <a href="project-atelier.html" class="project-item" data-tech="html css javascript java">
               <div class="project-header-row">
-                <span class="project-index">[ 03 ]</span>
+                <span class="project-index">[ 04 ]</span>
                 <span class="project-status-dot active"></span>
                 <span class="project-status-label">DEPLOYED</span>
                 <span class="project-date">2026</span>
@@ -199,45 +231,45 @@
             </a>
           </div>
 
-          <!-- PROJET 04 -->
+          <!-- PROJET 01 -->
           <div class="project-item-wrap">
-            <a href="project-yuasbot.html" class="project-item" data-tech="python mongodb html css javascript">
+            <a href="project-football.html" class="project-item" data-tech="html css javascript php docker">
               <div class="project-header-row">
-                <span class="project-index">[ 04 ]</span>
+                <span class="project-index">[ 05 ]</span>
                 <span class="project-status-dot active"></span>
                 <span class="project-status-label">DEPLOYED</span>
-                <span class="project-date">2026</span>
+                <span class="project-date">2025</span>
               </div>
-              <h3 class="project-name">&gt; yuAs69Bots</h3>
+              <h3 class="project-name">&gt; Site Fan Football</h3>
               <p class="project-desc">
-                Bot Discord communautaire FR tout-en-un. 150+ commandes slash, modération IA contextuelle (Mistral), anti-raid, XP texte et vocal, tickets DM, paiements St​ripe et Pa​yPal. Dashboard web (aiohttp + OAuth 2.0 Discord) pour configurer le bot sans slash commands. Pensé pour remplacer MEE6, Dyno et Wick à lui seul.
+                Site qui retranscrit le top 50 des meilleurs clubs en Ligue des Champions et l'histoire du meilleur joueur du monde.
               </p>
               <div class="project-tech">
-                <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>Bootstrap</span><span>IA Mistral</span><span>St​ripe</span><span>Pa​yPal</span>
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Docker</span>
               </div>
               <div class="project-features">
                 <p class="feature-title">$ Fonctionnalités clés :</p>
                 <ul class="features-list">
-                  <li>Modération IA contextuelle (FR natif, mute progressif 5min → 1 semaine)</li>
-                  <li>Dashboard web pour config welcome / aimod / premium (Discord OAuth 2.0)</li>
-                  <li>Salons vocaux temporaires (join-to-create) + counters auto</li>
-                  <li>Monétisation premium (codes redeem + webhooks St​ripe/Pa​yPal)</li>
+                  <li>Upload / Remove image</li>
+                  <li>Tableau dynamique trié</li>
+                  <li>Page contact sécurisée</li>
+                  <li>Interactions utilisateur complètes</li>
                 </ul>
               </div>
               <span class="project-link-label">↗ Voir le projet</span>
             </a>
           </div>
 
-          <!-- PROJET 05 -->
+          <!-- À VENIR -->
           <div class="project-item-wrap">
             <div class="project-item project-coming">
               <div class="project-header-row">
-                <span class="project-index">[ 05 ]</span>
+                <span class="project-index">[ 06 ]</span>
                 <span class="project-status-dot"></span>
-                <span class="project-status-label dim">PENDING</span>
+                <span class="project-status-label dim">UPCOMING</span>
               </div>
-              <h3 class="project-name">&gt; Prochain projet...</h3>
-              <p class="project-desc">Bientôt disponible.</p>
+              <h3 class="project-name">&gt; Premiers sites clients avec Narukla</h3>
+              <p class="project-desc">Ils seront présentés ici dès leur mise en ligne.</p>
             </div>
           </div>
 
