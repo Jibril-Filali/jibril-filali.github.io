@@ -1549,16 +1549,21 @@ function initVisitCounter() {
 function initProjectFilter() {
   const bar = document.getElementById('projectFilterBar');
   if (!bar) return;
-  const cards = document.querySelectorAll('.project-item[data-tech]');
+  const wraps = document.querySelectorAll('.project-item-wrap');
   bar.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
-      cards.forEach(card => {
-        const techs = card.dataset.tech || '';
-        card.closest('.project-item-wrap').style.display =
-          (filter === 'all' || techs.includes(filter)) ? '' : 'none';
+      wraps.forEach(wrap => {
+        const card = wrap.querySelector('.project-item[data-tech]');
+        // Placeholder PENDING (sans data-tech) : visible uniquement sur "Tout"
+        if (!card) {
+          wrap.style.display = (filter === 'all') ? '' : 'none';
+          return;
+        }
+        const techs = (card.dataset.tech || '').split(/\s+/);
+        wrap.style.display = (filter === 'all' || techs.includes(filter)) ? '' : 'none';
       });
     });
   });
