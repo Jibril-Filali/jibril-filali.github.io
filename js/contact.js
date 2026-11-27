@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!form) return;
 
+  // Textes selon la langue de la page (version anglaise dans /en/)
+  const t = (fr, en) => (document.documentElement.lang === 'en' ? en : fr);
+
   function validate(data) {
     const nom     = (data.get('Nom') || '').trim();
     const email   = (data.get('Email') || '').trim();
@@ -17,10 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const message = (data.get('Message') || '').trim();
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (nom.length < 2)       return 'Le nom doit contenir au moins 2 caractères.';
-    if (!emailRe.test(email)) return 'Adresse email invalide.';
-    if (sujet.length < 3)     return 'Le sujet doit contenir au moins 3 caractères.';
-    if (message.length < 10)  return 'Le message doit contenir au moins 10 caractères.';
+    if (nom.length < 2)       return t('Le nom doit contenir au moins 2 caractères.', 'Your name must be at least 2 characters long.');
+    if (!emailRe.test(email)) return t('Adresse email invalide.', 'Invalid email address.');
+    if (sujet.length < 3)     return t('Le sujet doit contenir au moins 3 caractères.', 'The subject must be at least 3 characters long.');
+    if (message.length < 10)  return t('Le message doit contenir au moins 10 caractères.', 'Your message must be at least 10 characters long.');
     return null;
   }
 
@@ -44,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = '[ Envoi en cours... ]';
+      submitBtn.textContent = t('[ Envoi en cours... ]', '[ Sending... ]');
     }
 
     try {
@@ -58,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (response.ok) {
         form.reset();
         if (msgOk) {
-          msgOk.textContent = '✅ Message envoyé ! Je vous réponds sous 24h.';
+          msgOk.textContent = t('✅ Message envoyé ! Je vous réponds sous 24h.', '✅ Message sent! I will reply within 24 hours.');
           msgOk.classList.add('success');
           msgOk.style.display = 'block';
           msgOk.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -68,14 +71,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch {
       if (msgErr) {
-        msgErr.textContent = '❌ Une erreur est survenue. Réessayez ou contactez-moi directement.';
+        msgErr.textContent = t('❌ Une erreur est survenue. Réessayez ou contactez-moi directement.', '❌ Something went wrong. Please try again or email me directly.');
         msgErr.classList.add('error');
         msgErr.style.display = 'block';
       }
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = '[ Envoyer le message ]';
+        submitBtn.textContent = t('[ Envoyer le message ]', '[ Send message ]');
       }
     }
   });

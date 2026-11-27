@@ -1398,3 +1398,14 @@ html.lenis { height: auto; }
 }
 
 @media (max-height: 960px) { .hero-scroll { display: none; } }
+
+/* ── SÉLECTEUR DE LANGUE ───────────────────────────────── */
+.nav-lang {
+  padding: .42rem .7rem; font-size: .78rem; font-weight: 700;
+  color: var(--green); border: 1px solid var(--border-bright); border-radius: 2px;
+  letter-spacing: .08em; margin-right: .5rem;
+  transition: background .3s, box-shadow .3s;
+}
+.nav-lang:hover, .nav-lang:focus-visible { background: var(--green-glow); box-shadow: 0 0 10px rgba(0,255,65,.2); }
+@media (max-width: 768px) { .nav-lang { margin-left: auto; } }
+@media (max-width: 480px) { .nav-sound-btn { display: none; } }
