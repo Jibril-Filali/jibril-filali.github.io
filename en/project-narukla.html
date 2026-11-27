@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pf_booted')==='1')document.documentElement.classList.add('booted')}catch(e){}</script>
+  <title>Narukla, student web agency · Jibril Filali</title>
+  <meta name="description" content="Narukla, a student web agency in Troyes: Jibril Filali is its president and one of its developers. Agency website, internal management space and client site template built with Astro on Cloudflare.">
+  <meta name="author" content="Jibril Filali">
+  <meta property="og:title" content="Narukla, student web agency · Jibril Filali">
+  <meta property="og:description" content="President and developer of Narukla, a student web agency in Troyes: agency website, internal management space, client site template.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jibril-filali.page.gd/en/project-narukla.html">
+  <link rel="canonical" href="https://jibril-filali.page.gd/en/project-narukla.html">
+  <link rel="alternate" hreflang="fr" href="https://jibril-filali.page.gd/project-narukla.html">
+  <link rel="alternate" hreflang="en" href="https://jibril-filali.page.gd/en/project-narukla.html">
+  <link rel="alternate" hreflang="x-default" href="https://jibril-filali.page.gd/project-narukla.html">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- LOADER TERMINAL -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-lines">
+        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Initializing portfolio...</p>
+        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Loading modules... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Mounting filesystem... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Starting services... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Welcome, user.</p>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        <span class="loader-pct" id="loaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- MATRIX CANVAS -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- SCANLINE -->
+  <div class="scanline"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="prompt">~$</span>
+      <span class="logo-text">jibril_filali</span>
+      <span class="cursor-blink">▮</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html"    class="nav-link" data-index="01">./about</a></li>
+      <li><a href="projects.html" class="nav-link active" data-index="02">./projects</a></li>
+      <li><a href="skills.html"   class="nav-link" data-index="03">./skills</a></li>
+      <li><a href="contact.html"  class="nav-link" data-index="04">./contact</a></li>
+    </ul>
+    <button class="nav-terminal-btn" id="navTerminalBtn" title="Open the terminal [` ]">[>_]</button>
+    <button class="nav-sound-btn" id="soundToggle" title="Toggle matrix sound">[♪ OFF]</button>
+    <a href="contact.html" class="nav-cta">[ Contact ]</a>
+    <a href="../project-narukla.html" class="nav-lang" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+    <button class="nav-menu" id="navMenu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-content">
+      <a href="about.html"    class="mobile-link">./about</a>
+      <a href="projects.html" class="mobile-link">./projects</a>
+      <a href="skills.html"   class="mobile-link">./skills</a>
+      <a href="contact.html"  class="mobile-link">./contact</a>
+      <div class="mobile-menu-footer">
+        <a href="../project-narukla.html" class="mobile-lang" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+        <a href="https://github.com/Jibril-Filali" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-wrap">
+    <section class="section" id="project-detail">
+      <div class="container">
+
+        <!-- BACK -->
+        <div class="project-back reveal-text">
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Back to projects ]</a>
+        </div>
+
+        <!-- HEADER -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./narukla/README.md
+        </div>
+
+        <div class="project-item reveal-text" style="cursor:default; margin-bottom:3rem">
+          <div class="project-header-row">
+            <span class="project-index">[ 01 ]</span>
+            <span class="project-status-dot active"></span>
+            <span class="project-status-label">DEPLOYED</span>
+            <span class="project-date">2026</span>
+          </div>
+          <h1 class="project-name">&gt; Narukla</h1>
+          <p class="project-desc">
+            Student web agency launched in October 2026 in Troyes, with four partners holding equal shares. We build showcase websites and visual identities for shops, craftspeople and freelancers, then maintain them. I am its <span class="highlight">president</span> and one of its two developers.
+          </p>
+          <div class="project-tech">
+            <span>Astro</span><span>JavaScript</span><span>Cloudflare Pages</span><span>Cloudflare Workers</span><span>SQL (D1)</span><span>Cloudflare Access</span><span>GitHub</span>
+          </div>
+        </div>
+
+        <!-- ROLE -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./narukla/role.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">My role</h2>
+          <div class="case-role">
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ President</p>
+              <ul class="features-list">
+                <li>Elected by the partners on 23 October 2026</li>
+                <li>I sign on behalf of the agency and handle the steps to set up the company</li>
+                <li>Same share and same vote as the other three partners</li>
+              </ul>
+            </div>
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Developer</p>
+              <ul class="features-list">
+                <li>Technical choices made jointly with the other developer</li>
+                <li>Set-up of the project, the GitHub organization and code reviews</li>
+                <li>The agency's internal tools, from the contact form to the schedule</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHAT I DID -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> git log --author=jibril --oneline
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">What I built</h2>
+          <ul class="case-list">
+            <li><strong>The agency website, <a href="https://narukla.fr" target="_blank" rel="noopener">narukla.fr</a>.</strong> I set up the Astro project (shared layout, header, footer), built the Team page and took charge of the home page, the contact page and the legal notice. The other pages are split between the partners, based on our graphic designer's mockups.</li>
+            <li><strong>The move from Netlify to Cloudflare Pages.</strong> The site has been hosted on Cloudflare since it went live on 1 November 2026: it deploys on every merge into the main branch, with security headers and redirects managed in one place.</li>
+            <li><strong>A contact form that loses nothing.</strong> Bot trap, rate limit per IP address, confirmation email to the client, a copy of the request in our management space and a Discord alert to the team, without the message content.</li>
+            <li><strong>Our private management space.</strong> An Astro app on Cloudflare Workers, with an SQL database (D1), open only to the partners through Cloudflare Access. We read incoming requests, reply to clients, prepare quotes and follow the week's schedule there. Only the project manager can sign off a task: this is checked on the server, not just in the interface.</li>
+            <li><strong>A reusable client site template.</strong> A ready-to-use Astro base (opening hours, form, legal notice) to deliver our future clients' sites faster.</li>
+          </ul>
+        </div>
+
+        <!-- METHOD -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./narukla/method.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Working as a team</h2>
+          <ul class="case-list">
+            <li><strong>Mandatory review.</strong> The main branch is protected: every change goes through a pull request reviewed by another partner.</li>
+            <li><strong>Security from day one.</strong> Secret scanning in the code, dependency alerts, strict security headers on the site.</li>
+            <li><strong>Nothing made up.</strong> No fake clients, fake reviews or fake numbers on the site: the Our Work page will only go live with real projects.</li>
+          </ul>
+        </div>
+
+        <!-- LINKS -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> open https://narukla.fr
+        </div>
+        <p class="about-p reveal-text">The agency's first client sites will be shown here as soon as they go live.</p>
+        <div class="hero-cta reveal-text" style="margin-top:1.5rem; justify-content:flex-start; flex-wrap:wrap; gap:1rem">
+          <a href="https://narukla.fr" target="_blank" rel="noopener" class="term-btn">[ Visit narukla.fr ]</a>
+          <a href="https://github.com/narukla/site-agence" target="_blank" rel="noopener" class="term-btn term-btn--ghost">[ Site code on GitHub ]</a>
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Back to projects ]</a>
+        </div>
+
+      </div>
+    </section>
+  </main><!-- /page-wrap -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">$ Navigation</p>
+          <nav class="footer-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Connect</p>
+          <div class="footer-socials">
+            <a href="https://github.com/Jibril-Filali" class="footer-social-link" target="_blank" rel="noopener">💻 GitHub</a>
+            <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" class="footer-social-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Quote</p>
+          <p class="footer-quote">"Make it work, make it right, make it fast." — Kent Beck</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-bottom-left"><span class="prompt">~$</span> Developed with ❤️ by Jibril Filali · 2026</p>
+        <div class="footer-bottom-right">
+          <span class="footer-online"><span class="availability-dot"></span> ONLINE</span>
+          <a href="../easteregg.html" class="footer-secret">???</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MINI TERMINAL -->
+  <div class="mini-terminal" id="miniTerminal" aria-hidden="true">
+    <div class="mt-resize-handle" id="mtResizeHandle"></div>
+    <div class="mt-header">
+      <span class="mt-dots">
+        <span class="mt-dot" id="mtDotClose" style="background:#ff5f57" title="Close"></span>
+        <span class="mt-dot" id="mtDotMin"   style="background:#febc2e" title="Minimize"></span>
+        <span class="mt-dot" id="mtDotMax"   style="background:#28c840" title="Maximize"></span>
+      </span>
+      <span class="mt-title">jibril@portfolio:~$</span>
+      <span class="mt-hint">[ ` ] open · drag to resize</span>
+      <button class="mt-fullscreen" id="mtFullscreen" title="Fullscreen">[ ⛶ ]</button>
+      <button class="mt-close" id="mtClose">[ ✕ ]</button>
+    </div>
+    <div class="mt-output" id="mtOutput" data-lenis-prevent></div>
+    <div class="mt-input-row">
+      <span class="mt-prompt-inline">~$</span>
+      <input type="text" id="mtInput" class="mt-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top-btn" id="scrollTop">[ ↑ TOP ]</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

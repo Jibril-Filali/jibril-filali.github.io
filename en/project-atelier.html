@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pf_booted')==='1')document.documentElement.classList.add('booted')}catch(e){}</script>
+  <title>L'Atelier du Détail · Jibril Filali</title>
+  <meta name="description" content="L'Atelier du Détail project details: a fictional e-commerce store in HTML/CSS/JS with cart management in localStorage and an admin area protected by SHA-256.">
+  <meta name="author" content="Jibril Filali">
+  <meta property="og:title" content="L'Atelier du Détail · Jibril Filali">
+  <meta property="og:description" content="Fictional e-commerce store in HTML/CSS/JS. Cart and theme in localStorage, admin area protected by a client-side SHA-256 hash.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jibril-filali.page.gd/en/project-atelier.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="L'Atelier du Détail · Jibril Filali">
+  <meta name="twitter:description" content="Fictional HTML/CSS/JS e-commerce, localStorage cart, SHA-256 admin.">
+  <link rel="canonical" href="https://jibril-filali.page.gd/en/project-atelier.html">
+  <link rel="alternate" hreflang="fr" href="https://jibril-filali.page.gd/project-atelier.html">
+  <link rel="alternate" hreflang="en" href="https://jibril-filali.page.gd/en/project-atelier.html">
+  <link rel="alternate" hreflang="x-default" href="https://jibril-filali.page.gd/project-atelier.html">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- LOADER TERMINAL -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-lines">
+        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Initializing portfolio...</p>
+        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Loading modules... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Mounting filesystem... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Starting services... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Welcome, user.</p>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        <span class="loader-pct" id="loaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- MATRIX CANVAS -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- SCANLINE -->
+  <div class="scanline"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="prompt">~$</span>
+      <span class="logo-text">jibril_filali</span>
+      <span class="cursor-blink">▮</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html"    class="nav-link" data-index="01">./about</a></li>
+      <li><a href="projects.html" class="nav-link active" data-index="02">./projects</a></li>
+      <li><a href="skills.html"   class="nav-link" data-index="03">./skills</a></li>
+      <li><a href="contact.html"  class="nav-link" data-index="04">./contact</a></li>
+    </ul>
+    <button class="nav-terminal-btn" id="navTerminalBtn" title="Open the terminal [` ]">[>_]</button>
+    <button class="nav-sound-btn" id="soundToggle" title="Toggle matrix sound">[♪ OFF]</button>
+    <a href="contact.html" class="nav-cta">[ Contact ]</a>
+    <a href="../project-atelier.html" class="nav-lang" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+    <button class="nav-menu" id="navMenu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-content">
+      <a href="about.html"    class="mobile-link">./about</a>
+      <a href="projects.html" class="mobile-link">./projects</a>
+      <a href="skills.html"   class="mobile-link">./skills</a>
+      <a href="contact.html"  class="mobile-link">./contact</a>
+      <div class="mobile-menu-footer">
+        <a href="../project-atelier.html" class="mobile-lang" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+        <a href="https://github.com/Jibril-Filali" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-wrap">
+    <section class="section" id="project-detail">
+      <div class="container">
+
+        <!-- BACK -->
+        <div class="project-back reveal-text">
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Back to projects ]</a>
+        </div>
+
+        <!-- HEADER -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./atelier/README.md
+        </div>
+
+        <div class="project-item reveal-text" style="cursor:default; margin-bottom:3rem">
+          <div class="project-header-row">
+            <span class="project-index">[ 04 ]</span>
+            <span class="project-status-dot active"></span>
+            <span class="project-status-label">DEPLOYED</span>
+            <span class="project-date">2026</span>
+          </div>
+          <h1 class="project-name">&gt; L'Atelier du Détail</h1>
+          <p class="project-desc">
+            Fictional e-commerce store built from start to finish with no real backend. The products, the cart and the site theme are managed entirely in localStorage. The admin area is protected by a SHA-256 hash computed client-side. School project in the BUT MMI (Bachelor in web &amp; multimedia).
+          </p>
+          <div class="project-tech">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Java</span><span>Spring Boot</span>
+          </div>
+        </div>
+
+        <!-- WHY -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./atelier/why.txt
+        </div>
+        <div class="reveal-text" style="margin-bottom:3rem">
+          <p class="about-p">The idea behind this project was to build a complete e-commerce site without going through a backend. Everything you expect from an online shop — catalog, cart, stock management, admin interface — had to work with the browser alone. A deliberate constraint to explore the limits of client-side JavaScript.</p>
+          <p class="about-p">The most interesting part was <span class="highlight">securing the admin area</span>: instead of a real server-side authentication system, I implemented a SHA-256 hash check. The password is never stored in plain text — only its hash is compared, computed directly in the browser with the Web Crypto API.</p>
+        </div>
+
+        <!-- FEATURES + CONTEXT -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./atelier/features.txt
+        </div>
+
+        <div class="project-detail-cols reveal-text">
+          <div class="project-features" style="margin-top:0">
+            <p class="feature-title">$ Features</p>
+            <ul class="features-list">
+              <li>Dynamic product catalog (localStorage)</li>
+              <li>Cart that persists between sessions</li>
+              <li>Site theme configurable from the admin area</li>
+              <li>Admin authentication with a SHA-256 hash</li>
+            </ul>
+          </div>
+          <div class="project-features" style="margin-top:0">
+            <p class="feature-title">$ Context</p>
+            <ul class="features-list">
+              <li>BUT MMI school project — Troyes</li>
+              <li>No backend, zero database</li>
+              <li>Deployed on GitHub Pages</li>
+              <li>Java / Spring Boot for the related coursework</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CODE EXCERPT -->
+        <div class="cmd-header reveal-text" style="margin-top:3rem">
+          <span class="prompt">root@projects:~$</span> cat ./atelier/js/admin.js
+        </div>
+
+        <div class="about-terminal reveal-text">
+          <div class="terminal-titlebar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="terminal-title-text">admin.js</span>
+          </div>
+          <div class="terminal-body">
+<pre><code><span class="c-comment">// Vérification du mot de passe admin par SHA-256 (Web Crypto API)</span>
+<span class="c-kw">async function</span> <span class="c-fn">checkAdminPassword</span>(input) {
+  <span class="c-kw">const</span> encoder = <span class="c-kw">new</span> TextEncoder();
+  <span class="c-kw">const</span> data    = encoder.<span class="c-fn">encode</span>(input);
+  <span class="c-kw">const</span> hashBuf = <span class="c-kw">await</span> crypto.subtle.<span class="c-fn">digest</span>(<span class="c-str">'SHA-256'</span>, data);
+  <span class="c-kw">const</span> hashArr = Array.<span class="c-fn">from</span>(<span class="c-kw">new</span> Uint8Array(hashBuf));
+  <span class="c-kw">const</span> hashHex = hashArr
+    .<span class="c-fn">map</span>(b => b.<span class="c-fn">toString</span>(<span class="c-num">16</span>).<span class="c-fn">padStart</span>(<span class="c-num">2</span>, <span class="c-str">'0'</span>))
+    .<span class="c-fn">join</span>(<span class="c-str">''</span>);
+  <span class="c-kw">return</span> hashHex === ADMIN_HASH;
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="cmd-header reveal-text" style="margin-top:3rem">
+          <span class="prompt">root@projects:~$</span> ls ./atelier/screenshots/
+        </div>
+
+        <div class="project-screen-wrap reveal-text">
+          <div class="project-browser-bar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="browser-url">atelier-du-detail.github.io</span>
+          </div>
+          <img src="../img/projets/atelier.webp" class="project-screen-img" width="960" height="540" loading="lazy" alt="L'Atelier du Détail shop home page: a “Collection 2026” banner, the brand name and a “Découvrir la collection” button.">
+        </div>
+
+        <!-- LINKS -->
+        <div class="hero-cta reveal-text" style="margin-top:3rem; justify-content:flex-start">
+          <a href="https://atelier-du-detail.github.io" target="_blank" rel="noopener" class="term-btn">[ View the live site ]</a>
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Back to projects ]</a>
+        </div>
+
+      </div>
+    </section>
+  </main><!-- /page-wrap -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">$ Navigation</p>
+          <nav class="footer-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Connect</p>
+          <div class="footer-socials">
+            <a href="https://github.com/Jibril-Filali" class="footer-social-link" target="_blank" rel="noopener">💻 GitHub</a>
+            <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" class="footer-social-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Quote</p>
+          <p class="footer-quote">"First, solve the problem. Then, write the code." — John Johnson</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-bottom-left"><span class="prompt">~$</span> Developed with ❤️ by Jibril Filali · 2026</p>
+        <div class="footer-bottom-right">
+          <span class="footer-online"><span class="availability-dot"></span> ONLINE</span>
+          <a href="../easteregg.html" class="footer-secret">???</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MINI TERMINAL -->
+  <div class="mini-terminal" id="miniTerminal" aria-hidden="true">
+    <div class="mt-resize-handle" id="mtResizeHandle"></div>
+    <div class="mt-header">
+      <span class="mt-dots">
+        <span class="mt-dot" id="mtDotClose" style="background:#ff5f57" title="Close"></span>
+        <span class="mt-dot" id="mtDotMin"   style="background:#febc2e" title="Minimize"></span>
+        <span class="mt-dot" id="mtDotMax"   style="background:#28c840" title="Maximize"></span>
+      </span>
+      <span class="mt-title">jibril@portfolio:~$</span>
+      <span class="mt-hint">[ ` ] open · drag to resize</span>
+      <button class="mt-fullscreen" id="mtFullscreen" title="Fullscreen">[ ⛶ ]</button>
+      <button class="mt-close" id="mtClose">[ ✕ ]</button>
+    </div>
+    <div class="mt-output" id="mtOutput" data-lenis-prevent></div>
+    <div class="mt-input-row">
+      <span class="mt-prompt-inline">~$</span>
+      <input type="text" id="mtInput" class="mt-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top-btn" id="scrollTop">[ ↑ TOP ]</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

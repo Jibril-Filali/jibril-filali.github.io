@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pf_booted')==='1')document.documentElement.classList.add('booted')}catch(e){}</script>
+  <title>yuAs69Bots, case study · Jibril Filali</title>
+  <meta name="description" content="yuAs69Bots case study: an all-in-one French-language Discord bot developed by Jibril Filali. AI moderation (Mistral), OAuth 2.0 web dashboard, payments, 210+ slash commands, Python and MongoDB.">
+  <meta name="author" content="Jibril Filali">
+  <meta property="og:title" content="yuAs69Bots · Jibril Filali">
+  <meta property="og:description" content="Case study: an all-in-one French-language Discord bot. AI moderation, web dashboard, payments, 210+ slash commands.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jibril-filali.page.gd/en/project-yuasbot.html">
+  <link rel="canonical" href="https://jibril-filali.page.gd/en/project-yuasbot.html">
+  <link rel="alternate" hreflang="fr" href="https://jibril-filali.page.gd/project-yuasbot.html">
+  <link rel="alternate" hreflang="en" href="https://jibril-filali.page.gd/en/project-yuasbot.html">
+  <link rel="alternate" hreflang="x-default" href="https://jibril-filali.page.gd/project-yuasbot.html">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- LOADER TERMINAL -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-lines">
+        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Initializing portfolio...</p>
+        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Loading modules... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Mounting filesystem... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Starting services... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Welcome, user.</p>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        <span class="loader-pct" id="loaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- MATRIX CANVAS -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- SCANLINE -->
+  <div class="scanline"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="prompt">~$</span>
+      <span class="logo-text">jibril_filali</span>
+      <span class="cursor-blink">▮</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html"    class="nav-link" data-index="01">./about</a></li>
+      <li><a href="projects.html" class="nav-link active" data-index="02">./projects</a></li>
+      <li><a href="skills.html"   class="nav-link" data-index="03">./skills</a></li>
+      <li><a href="contact.html"  class="nav-link" data-index="04">./contact</a></li>
+    </ul>
+    <button class="nav-terminal-btn" id="navTerminalBtn" title="Open the terminal [` ]">[>_]</button>
+    <button class="nav-sound-btn" id="soundToggle" title="Toggle matrix sound">[♪ OFF]</button>
+    <a href="contact.html" class="nav-cta">[ Contact ]</a>
+    <a href="../project-yuasbot.html" class="nav-lang" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+    <button class="nav-menu" id="navMenu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-content">
+      <a href="about.html"    class="mobile-link">./about</a>
+      <a href="projects.html" class="mobile-link">./projects</a>
+      <a href="skills.html"   class="mobile-link">./skills</a>
+      <a href="contact.html"  class="mobile-link">./contact</a>
+      <div class="mobile-menu-footer">
+        <a href="../project-yuasbot.html" class="mobile-lang" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+        <a href="https://github.com/Jibril-Filali" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-wrap">
+    <section class="section" id="project-detail">
+      <div class="container">
+
+        <!-- BACK -->
+        <div class="project-back reveal-text">
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Back to projects ]</a>
+        </div>
+
+        <!-- HEADER -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/README.md
+        </div>
+
+        <div class="project-item reveal-text" style="cursor:default; margin-bottom:3rem">
+          <div class="project-header-row">
+            <span class="project-index">[ 02 ]</span>
+            <span class="project-status-dot"></span>
+            <span class="project-status-label">PAUSED</span>
+            <span class="project-date">2026</span>
+          </div>
+          <h1 class="project-name">&gt; yuAs69Bots</h1>
+          <p class="project-desc">
+            All-in-one Discord bot, designed for French speakers. One bot to replace the three or four English-language bots a server usually stacks up: AI moderation, anti-raid, tickets, levels, temporary voice channels, payments and a web dashboard to configure everything. Personal project, designed and built alone from start to finish.
+          </p>
+          <div class="project-tech">
+            <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>Mistral API</span><span>St&#8203;ripe</span><span>Pa&#8203;yPal</span><span>Sentry</span><span>Render</span>
+          </div>
+        </div>
+
+        <!-- NUMBERS -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> wc -l ./yuasbot/**/*.py
+        </div>
+        <div class="stats-row stats-row--4">
+          <div class="stat-item reveal-text">
+            <span class="stat-number" data-target="210">210+</span>
+            <span class="stat-label">slash commands</span>
+          </div>
+          <div class="stat-item reveal-text">
+            <span class="stat-number" data-target="57" data-suffix="">57</span>
+            <span class="stat-label">modules (cogs)</span>
+          </div>
+          <div class="stat-item reveal-text">
+            <span class="stat-number">26,700</span>
+            <span class="stat-label">lines of Python</span>
+          </div>
+          <div class="stat-item reveal-text">
+            <span class="stat-number" data-target="184" data-suffix="">184</span>
+            <span class="stat-label">commits</span>
+          </div>
+        </div>
+        <p class="case-note reveal-text">Figures measured on the source code on 27 November 2026.</p>
+
+        <!-- PROBLEM -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/problem.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">The problem</h2>
+          <p class="about-p">On a French-speaking Discord server, you have to stack three or four English-language bots to cover the basics (moderation, tickets, levels, welcome messages). Their moderation relies on lists of banned words: verlan (French back slang), slang or a deliberate typo is enough to get around it. And many of the useful features are paid.</p>
+        </div>
+
+        <!-- SOLUTION -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/solution.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">What the bot does</h2>
+          <div class="project-detail-cols">
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Moderation and security</p>
+              <ul class="features-list">
+                <li>AI moderation (Mistral API) that judges the meaning of a message, not a word list</li>
+                <li>Escalating penalties for repeat offenses: from 5 minutes to one week</li>
+                <li>Anti-raid, anti-spam, anti-invite links, new member verification</li>
+                <li>Warnings, internal notes and moderation logs</li>
+              </ul>
+            </div>
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Server life</p>
+              <ul class="features-list">
+                <li>Experience levels for text and voice activity</li>
+                <li>Support tickets by direct message, linked to a staff thread</li>
+                <li>Temporary voice channels created on demand, deleted when they empty</li>
+                <li>Welcome messages, reaction roles, giveaways, suggestions, member counters</li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-detail-cols" style="margin-top:1.5rem">
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Web dashboard</p>
+              <ul class="features-list">
+                <li>Sign in with your Discord account (OAuth 2.0)</li>
+                <li>Settings for welcome messages, AI moderation and the premium plan without typing a command</li>
+                <li>Changes applied to the bot live, with no restart</li>
+              </ul>
+            </div>
+            <div class="project-features" style="margin-top:0">
+              <p class="feature-title">$ Premium plan</p>
+              <ul class="features-list">
+                <li>Payment through St&#8203;ripe or Pa&#8203;yPal, confirmed by webhook</li>
+                <li>Activation code sent to the buyer, to redeem on their server</li>
+                <li>AI features limited to premium to keep API costs under control</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- STACK -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/stack.txt
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">How it is built</h2>
+          <ul class="case-list">
+            <li><strong>Python and discord.py</strong>: 57 independent modules (cogs) loaded at startup, one per feature.</li>
+            <li><strong>MongoDB</strong> with the async driver motor: per-server settings, penalties, levels, premium codes.</li>
+            <li><strong>aiohttp</strong>: a single web server for the dashboard, the payment webhooks and the status page. St&#8203;ripe webhook signatures are verified by hand (HMAC SHA-256), without an SDK.</li>
+            <li><strong>Discord OAuth 2.0</strong> and encrypted sessions (PyNaCl) for the dashboard.</li>
+            <li><strong>Mistral API</strong>: moderation, answering questions and translation.</li>
+            <li><strong>Sentry</strong> to report production errors, hosting on <strong>Render</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SCREENSHOTS -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> ls ./yuasbot/screenshots/
+        </div>
+        <div class="case-shots reveal-text">
+          <figure class="case-shot">
+            <img src="../img/yuasbot/commandes-moderation.webp" width="640" height="639" loading="lazy" alt="List of the bot's slash commands in Discord: addnote, anime, ascii, autodelete set, autodelete status, avatar, ban, baninfo, banlist, each with its description in French.">
+            <figcaption>The slash commands in Discord, all described in French.</figcaption>
+          </figure>
+          <figure class="case-shot">
+            <img src="../img/yuasbot/commandes-sanctions.webp" width="640" height="293" loading="lazy" alt="The bot's penalty commands in Discord: tempban, tempmute and timeout, with their descriptions.">
+            <figcaption>Temporary penalties, lifted automatically when they expire.</figcaption>
+          </figure>
+        </div>
+
+        <!-- CHALLENGES -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/lessons.md
+        </div>
+        <div class="reveal-text case-block">
+          <h2 class="case-title">Challenges and what I learned</h2>
+          <ul class="case-list">
+            <li><strong>Securing a service exposed to the Internet.</strong> The dashboard sends strict security headers (CSP, HSTS, anti-clickjacking), its cookies are encrypted and restricted to the site, and premium code activation is limited to 10 attempts per hour against brute force.</li>
+            <li><strong>A hosting update that breaks everything.</strong> A Python version change on Render broke the library that encrypted the cookies. I pinned the Python version and switched libraries: since then, I always pin versions in production.</li>
+            <li><strong>The cost of AI.</strong> Every call to Mistral costs money. So the AI features are limited to premium, with a cooldown between two questions per user.</li>
+          </ul>
+        </div>
+
+        <!-- CODE EXCERPT -->
+        <div class="cmd-header reveal-text">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/cogs/aimod.py
+        </div>
+
+        <div class="about-terminal reveal-text">
+          <div class="terminal-titlebar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="terminal-title-text">aimod.py — AI moderation + escalating mute</span>
+          </div>
+          <div class="terminal-body">
+<pre><code><span class="c-comment"># Mute progressif selon le nombre de recidives detectees par l'IA.</span>
+<span class="c-comment"># Index 0 = 1ere offense, index 8 = 9eme offense et plus.</span>
+OFFENSE_TIMEOUTS_SECONDS = [
+    <span class="c-num">5</span>  * <span class="c-num">60</span>,           <span class="c-comment"># 1ere   : 5 min</span>
+    <span class="c-num">15</span> * <span class="c-num">60</span>,           <span class="c-comment"># 2eme   : 15 min</span>
+    <span class="c-num">30</span> * <span class="c-num">60</span>,           <span class="c-comment"># 3eme   : 30 min</span>
+    <span class="c-num">2</span>  * <span class="c-num">3600</span>,         <span class="c-comment"># 4eme   : 2 h</span>
+    <span class="c-num">6</span>  * <span class="c-num">3600</span>,         <span class="c-comment"># 5eme   : 6 h</span>
+    <span class="c-num">12</span> * <span class="c-num">3600</span>,         <span class="c-comment"># 6eme   : 12 h</span>
+    <span class="c-num">24</span> * <span class="c-num">3600</span>,         <span class="c-comment"># 7eme   : 24 h</span>
+    <span class="c-num">48</span> * <span class="c-num">3600</span>,         <span class="c-comment"># 8eme   : 48 h</span>
+    <span class="c-num">7</span>  * <span class="c-num">24</span> * <span class="c-num">3600</span>,    <span class="c-comment"># 9eme+  : 1 semaine</span>
+]
+
+<span class="c-kw">async def</span> <span class="c-fn">_analyse_with_mistral</span>(content: str) -&gt; dict:
+    <span class="c-str">"""Envoie le message a Mistral Moderation et renvoie les scores 0-1 par categorie."""</span>
+    <span class="c-kw">async with</span> aiohttp.<span class="c-fn">ClientSession</span>() <span class="c-kw">as</span> session:
+        <span class="c-kw">async with</span> session.<span class="c-fn">post</span>(
+            MISTRAL_URL,
+            headers={<span class="c-str">"Authorization"</span>: <span class="c-kw">f</span><span class="c-str">"Bearer {MISTRAL_API_KEY}"</span>},
+            json={<span class="c-str">"model"</span>: MISTRAL_MODEL, <span class="c-str">"input"</span>: content},
+            timeout=<span class="c-num">5</span>,
+        ) <span class="c-kw">as</span> res:
+            data = <span class="c-kw">await</span> res.<span class="c-fn">json</span>()
+            <span class="c-kw">return</span> data[<span class="c-str">"results"</span>][<span class="c-num">0</span>][<span class="c-str">"category_scores"</span>]</code></pre>
+          </div>
+        </div>
+
+        <!-- SNIPPET DASHBOARD : SECURITY HEADERS -->
+        <div class="cmd-header reveal-text" style="margin-top:3rem">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/web/dashboard/__init__.py
+        </div>
+
+        <div class="about-terminal reveal-text">
+          <div class="terminal-titlebar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="terminal-title-text">dashboard/__init__.py — security headers middleware</span>
+          </div>
+          <div class="terminal-body">
+<pre><code><span class="c-comment"># CSP strict : on autorise jsdelivr (Bootstrap) et cdn.discordapp.com</span>
+<span class="c-comment"># (avatars + icones de serveur). Pas d'inline JS sauf 'unsafe-inline' style.</span>
+_CSP = (
+    <span class="c-str">"default-src 'self'; "</span>
+    <span class="c-str">"script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; "</span>
+    <span class="c-str">"style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; "</span>
+    <span class="c-str">"img-src 'self' https://cdn.discordapp.com data:; "</span>
+    <span class="c-str">"frame-ancestors 'none'; base-uri 'self'; form-action 'self'"</span>
+)
+
+<span class="c-fn">@web.middleware</span>
+<span class="c-kw">async def</span> <span class="c-fn">_security_headers_mw</span>(request, handler):
+    response = <span class="c-kw">await</span> <span class="c-fn">handler</span>(request)
+    response.headers.<span class="c-fn">setdefault</span>(<span class="c-str">"X-Frame-Options"</span>, <span class="c-str">"DENY"</span>)
+    response.headers.<span class="c-fn">setdefault</span>(<span class="c-str">"X-Content-Type-Options"</span>, <span class="c-str">"nosniff"</span>)
+    response.headers.<span class="c-fn">setdefault</span>(<span class="c-str">"Strict-Transport-Security"</span>, <span class="c-str">"max-age=63072000; includeSubDomains"</span>)
+    response.headers.<span class="c-fn">setdefault</span>(<span class="c-str">"Content-Security-Policy"</span>, _CSP)
+    response.headers.<span class="c-fn">setdefault</span>(<span class="c-str">"Referrer-Policy"</span>, <span class="c-str">"same-origin"</span>)
+    response.headers.<span class="c-fn">setdefault</span>(<span class="c-str">"Permissions-Policy"</span>, <span class="c-str">"geolocation=(), microphone=(), camera=()"</span>)
+    <span class="c-kw">return</span> response
+
+<span class="c-comment"># Cookie de session : Secure (HTTPS only) + SameSite=Lax (mitigation CSRF</span>
+<span class="c-comment"># basique : cookie pas envoye sur cross-site sauf navigation directe).</span>
+<span class="c-fn">session_setup</span>(app, <span class="c-fn">NaClCookieStorage</span>(
+    nacl_key, cookie_name=<span class="c-str">"yuasbot_dashboard"</span>,
+    secure=<span class="c-kw">True</span>, samesite=<span class="c-str">"Lax"</span>, max_age=<span class="c-num">7</span> * <span class="c-num">24</span> * <span class="c-num">3600</span>,
+))</code></pre>
+          </div>
+        </div>
+
+        <!-- SNIPPET TEMPVOICE : JOIN-TO-CREATE -->
+        <div class="cmd-header reveal-text" style="margin-top:3rem">
+          <span class="prompt">root@projects:~$</span> cat ./yuasbot/cogs/tempvoice.py
+        </div>
+
+        <div class="about-terminal reveal-text">
+          <div class="terminal-titlebar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="terminal-title-text">tempvoice.py — pattern join-to-create</span>
+          </div>
+          <div class="terminal-body">
+<pre><code><span class="c-comment"># Quand un user rejoint le "creator channel", on lui cree un salon vocal</span>
+<span class="c-comment"># perso avec lui en owner, puis on l'y deplace. Auto-cleanup si vide.</span>
+<span class="c-fn">@commands.Cog.listener</span>()
+<span class="c-kw">async def</span> <span class="c-fn">on_voice_state_update</span>(self, member, before, after):
+    <span class="c-kw">if</span> member.bot:
+        <span class="c-kw">return</span>
+    cfg = <span class="c-kw">await</span> <span class="c-fn">get_config</span>(member.guild.id)
+    <span class="c-kw">if</span> cfg <span class="c-kw">is None</span>:
+        <span class="c-kw">return</span>
+
+    <span class="c-comment"># 1) Creation : user vient de rejoindre le creator channel</span>
+    <span class="c-kw">if</span> after.channel <span class="c-kw">is not None</span> <span class="c-kw">and</span> after.channel.id == cfg[<span class="c-str">"creator_channel_id"</span>]:
+        category = member.guild.<span class="c-fn">get_channel</span>(cfg[<span class="c-str">"category_id"</span>])
+        ch = <span class="c-kw">await</span> member.guild.<span class="c-fn">create_voice_channel</span>(
+            name=<span class="c-kw">f</span><span class="c-str">"Salon de {member.display_name}"</span>[:<span class="c-num">100</span>],
+            category=category,
+            user_limit=cfg.<span class="c-fn">get</span>(<span class="c-str">"default_user_limit"</span>, <span class="c-num">0</span>),
+            overwrites={
+                member: discord.<span class="c-fn">PermissionOverwrite</span>(
+                    manage_channels=<span class="c-kw">True</span>,
+                    move_members=<span class="c-kw">True</span>,
+                    connect=<span class="c-kw">True</span>,
+                ),
+            },
+            reason=<span class="c-kw">f</span><span class="c-str">"tempvoice create for {member.id}"</span>,
+        )
+        <span class="c-kw">await</span> <span class="c-fn">register_active</span>(ch.id, member.guild.id, member.id)
+        <span class="c-kw">await</span> member.<span class="c-fn">move_to</span>(ch, reason=<span class="c-str">"tempvoice move to own channel"</span>)
+
+    <span class="c-comment"># 2) Cleanup : un user quitte un temp -> on supprime si vide</span>
+    <span class="c-kw">if</span> before.channel <span class="c-kw">is not None</span> <span class="c-kw">and</span> before.channel.id != cfg[<span class="c-str">"creator_channel_id"</span>]:
+        active = <span class="c-kw">await</span> <span class="c-fn">get_active</span>(before.channel.id)
+        <span class="c-kw">if</span> active <span class="c-kw">is not None</span> <span class="c-kw">and</span> <span class="c-fn">len</span>(before.channel.members) == <span class="c-num">0</span>:
+            <span class="c-kw">await</span> before.channel.<span class="c-fn">delete</span>(reason=<span class="c-str">"tempvoice empty cleanup"</span>)
+            <span class="c-kw">await</span> <span class="c-fn">delete_active</span>(before.channel.id)</code></pre>
+          </div>
+        </div>
+
+        <!-- STATUS + LINKS -->
+        <div class="cmd-header reveal-text" style="margin-top:3rem">
+          <span class="prompt">root@projects:~$</span> systemctl status yuasbot
+        </div>
+        <p class="about-p reveal-text">The bot is currently paused: its hosting is suspended, so the dashboard is no longer reachable. The code, the documentation and the official Discord server are still available.</p>
+        <div class="hero-cta reveal-text" style="margin-top:1.5rem; justify-content:flex-start; flex-wrap:wrap; gap:1rem">
+          <a href="../fichier/yuAs69Bots-Documentation.pdf" target="_blank" rel="noopener" class="term-btn">[ Documentation (PDF, French) ]</a>
+          <a href="https://discord.gg/6RzwPAtFvq" target="_blank" rel="noopener" class="term-btn term-btn--ghost">[ Official Discord server ]</a>
+          <a href="projects.html" class="term-btn term-btn--ghost">[ ← Back to projects ]</a>
+        </div>
+
+      </div>
+    </section>
+  </main><!-- /page-wrap -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">$ Navigation</p>
+          <nav class="footer-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Connect</p>
+          <div class="footer-socials">
+            <a href="https://github.com/Jibril-Filali" class="footer-social-link" target="_blank" rel="noopener">💻 GitHub</a>
+            <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" class="footer-social-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">$ Quote</p>
+          <p class="footer-quote">"Make it work, make it right, make it fast." — Kent Beck</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-bottom-left"><span class="prompt">~$</span> Developed with ❤️ by Jibril Filali · 2026</p>
+        <div class="footer-bottom-right">
+          <span class="footer-online"><span class="availability-dot"></span> ONLINE</span>
+          <a href="../easteregg.html" class="footer-secret">???</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MINI TERMINAL -->
+  <div class="mini-terminal" id="miniTerminal" aria-hidden="true">
+    <div class="mt-resize-handle" id="mtResizeHandle"></div>
+    <div class="mt-header">
+      <span class="mt-dots">
+        <span class="mt-dot" id="mtDotClose" style="background:#ff5f57" title="Close"></span>
+        <span class="mt-dot" id="mtDotMin"   style="background:#febc2e" title="Minimize"></span>
+        <span class="mt-dot" id="mtDotMax"   style="background:#28c840" title="Maximize"></span>
+      </span>
+      <span class="mt-title">jibril@portfolio:~$</span>
+      <span class="mt-hint">[ ` ] open · drag to resize</span>
+      <button class="mt-fullscreen" id="mtFullscreen" title="Fullscreen">[ ⛶ ]</button>
+      <button class="mt-close" id="mtClose">[ ✕ ]</button>
+    </div>
+    <div class="mt-output" id="mtOutput" data-lenis-prevent></div>
+    <div class="mt-input-row">
+      <span class="mt-prompt-inline">~$</span>
+      <input type="text" id="mtInput" class="mt-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top-btn" id="scrollTop">[ ↑ TOP ]</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/script.js" defer></script>
+</body>
+</html>
