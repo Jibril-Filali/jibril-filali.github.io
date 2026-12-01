@@ -10,11 +10,14 @@
   <meta property="og:title" content="Narukla, student web agency · Jibril Filali">
   <meta property="og:description" content="President and developer of Narukla, a student web agency in Troyes: agency website, internal management space, client site template.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jibril-filali.page.gd/en/project-narukla.html">
-  <link rel="canonical" href="https://jibril-filali.page.gd/en/project-narukla.html">
-  <link rel="alternate" hreflang="fr" href="https://jibril-filali.page.gd/project-narukla.html">
-  <link rel="alternate" hreflang="en" href="https://jibril-filali.page.gd/en/project-narukla.html">
-  <link rel="alternate" hreflang="x-default" href="https://jibril-filali.page.gd/project-narukla.html">
+  <meta property="og:url" content="https://jibril-filali.github.io/en/project-narukla.html">
+  <meta property="og:image" content="https://jibril-filali.github.io/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="canonical" href="https://jibril-filali.github.io/en/project-narukla.html">
+  <link rel="alternate" hreflang="fr" href="https://jibril-filali.github.io/project-narukla.html">
+  <link rel="alternate" hreflang="en" href="https://jibril-filali.github.io/en/project-narukla.html">
+  <link rel="alternate" hreflang="x-default" href="https://jibril-filali.github.io/project-narukla.html">
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +162,7 @@
             <li><strong>A contact form that loses nothing.</strong> Bot trap, rate limit per IP address, confirmation email to the client, a copy of the request in our management space and a Discord alert to the team, without the message content.</li>
             <li><strong>Our private management space.</strong> An Astro app on Cloudflare Workers, with an SQL database (D1), open only to the partners through Cloudflare Access. We read incoming requests, reply to clients, prepare quotes and follow the week's schedule there. Only the project manager can sign off a task: this is checked on the server, not just in the interface.</li>
             <li><strong>A reusable client site template.</strong> A ready-to-use Astro base (opening hours, form, legal notice) to deliver our future clients' sites faster.</li>
+            <li><strong>Three automations that run on their own.</strong> Scheduled Cloudflare Workers: a security watch that checks every hour, from the outside, that the site and the management space are still protected; a Discord reminder every weekday morning for unanswered requests and pending payments; an alert for every email sent to the agency address, without ever copying its content.</li>
           </ul>
         </div>
 
@@ -169,7 +173,7 @@
         <div class="reveal-text case-block">
           <h2 class="case-title">Working as a team</h2>
           <ul class="case-list">
-            <li><strong>Mandatory review.</strong> The main branch is protected: every change goes through a pull request reviewed by another partner.</li>
+            <li><strong>Nothing goes live unchecked.</strong> The main branch is protected: every change goes through a pull request and an automated check (headings, links, alt text) before it is published. Files shared by every page wait for the team's approval.</li>
             <li><strong>Security from day one.</strong> Secret scanning in the code, dependency alerts, strict security headers on the site.</li>
             <li><strong>Nothing made up.</strong> No fake clients, fake reviews or fake numbers on the site: the Our Work page will only go live with real projects.</li>
           </ul>

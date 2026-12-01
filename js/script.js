@@ -700,7 +700,7 @@ function initMiniTerminal() {
     ].join('\n'),
 
     cv: () => {
-      window.open(ROOT + 'fichier/CV%20JIBRIL%20FILALI.pdf', '_blank');
+      window.open(ROOT + (EN ? 'fichier/CV-JIBRIL-FILALI-EN.pdf' : 'fichier/CV%20JIBRIL%20FILALI.pdf'), '_blank');
       return '<span class="mt-dim">→ ' + t('Ouverture du CV en PDF...', 'Opening CV (PDF)...') + '</span>';
     },
 

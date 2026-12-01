@@ -10,11 +10,14 @@
   <meta property="og:title" content="Narukla, agence web étudiante · Jibril Filali">
   <meta property="og:description" content="Président et développeur de Narukla, agence web étudiante à Troyes : site de l'agence, espace de gestion interne, modèle de site client.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jibril-filali.page.gd/project-narukla.html">
-  <link rel="canonical" href="https://jibril-filali.page.gd/project-narukla.html">
-  <link rel="alternate" hreflang="fr" href="https://jibril-filali.page.gd/project-narukla.html">
-  <link rel="alternate" hreflang="en" href="https://jibril-filali.page.gd/en/project-narukla.html">
-  <link rel="alternate" hreflang="x-default" href="https://jibril-filali.page.gd/project-narukla.html">
+  <meta property="og:url" content="https://jibril-filali.github.io/project-narukla.html">
+  <meta property="og:image" content="https://jibril-filali.github.io/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="canonical" href="https://jibril-filali.github.io/project-narukla.html">
+  <link rel="alternate" hreflang="fr" href="https://jibril-filali.github.io/project-narukla.html">
+  <link rel="alternate" hreflang="en" href="https://jibril-filali.github.io/en/project-narukla.html">
+  <link rel="alternate" hreflang="x-default" href="https://jibril-filali.github.io/project-narukla.html">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +162,7 @@
             <li><strong>Un formulaire de contact qui ne perd rien.</strong> Piège à robots, limite d'envois par adresse IP, accusé de réception au client, copie de la demande dans notre espace de gestion et alerte de l'équipe sur Discord, sans le contenu du message.</li>
             <li><strong>Notre espace de gestion privé.</strong> Une application Astro sur Cloudflare Workers, avec une base SQL (D1), accessible aux seuls associés via Cloudflare Access. On y lit les demandes reçues, on y répond aux clients, on y prépare les devis et on y suit le planning de la semaine. Seul le chef de projet peut valider une tâche&nbsp;: c'est vérifié côté serveur, pas seulement dans l'interface.</li>
             <li><strong>Un modèle de site client réutilisable.</strong> Une base Astro prête à l'emploi (horaires, formulaire, mentions) pour livrer plus vite les sites de nos futurs clients.</li>
+            <li><strong>Trois automatisations qui tournent seules.</strong> Des Workers Cloudflare programmés&nbsp;: une veille de sécurité qui vérifie toutes les heures, de l'extérieur, que le site et l'espace de gestion sont toujours protégés&nbsp;; un rappel Discord chaque matin de semaine pour les demandes sans réponse et les paiements en attente&nbsp;; une alerte à chaque mail reçu sur l'adresse de l'agence, sans jamais en recopier le contenu.</li>
           </ul>
         </div>
 
@@ -169,7 +173,7 @@
         <div class="reveal-text case-block">
           <h2 class="case-title">Travailler à plusieurs</h2>
           <ul class="case-list">
-            <li><strong>Relecture obligatoire.</strong> La branche principale est protégée&nbsp;: chaque changement passe par une demande de fusion relue par un autre associé.</li>
+            <li><strong>Rien n'arrive en ligne sans contrôle.</strong> La branche principale est protégée&nbsp;: chaque changement passe par une demande de fusion et un contrôle automatique (titres, liens, textes alternatifs) avant d'être publié. Les fichiers communs à toutes les pages attendent l'accord de l'équipe.</li>
             <li><strong>Sécurité dès le départ.</strong> Détection des secrets dans le code, alertes sur les dépendances, en-têtes de sécurité stricts sur le site.</li>
             <li><strong>Rien d'inventé.</strong> Pas de faux clients, de faux avis ni de faux chiffres sur le site&nbsp;: la page Réalisations ne sera publiée qu'avec de vrais projets.</li>
           </ul>

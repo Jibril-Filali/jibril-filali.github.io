@@ -479,7 +479,7 @@ button { border: none; background: none; color: inherit; font-family: inherit; }
 .skill-name-txt { font-size: .78rem; color: var(--text-dim); min-width: 85px; }
 .bar { flex: 1; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; width: 0; background: var(--green); box-shadow: 0 0 5px var(--green); transition: width 1.2s var(--ease-out); border-radius: 2px; }
-.pct { font-size: .68rem; color: var(--text-muted); min-width: 30px; text-align: right; }
+.pct { font-size: .68rem; color: var(--text-muted); min-width: 5.6rem; text-align: right; white-space: nowrap; }
 .chip-list { display: flex; flex-wrap: wrap; gap: .4rem; }
 .chip { font-size: .72rem; padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 2px; color: var(--text-muted); transition: color .3s, border-color .3s; }
 .chip:hover { color: var(--green); border-color: var(--border-bright); }

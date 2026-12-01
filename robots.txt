@@ -3,4 +3,4 @@ Allow: /
 Disallow: /easteregg.html
 Disallow: /404.html
 
-Sitemap: https://jibril-filali.page.gd/sitemap.xml
+Sitemap: https://jibril-filali.github.io/sitemap.xml
