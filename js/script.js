@@ -558,35 +558,39 @@ function initMiniTerminal() {
   let histIdx = -1;
 
   const COMMANDS = {
-    help: () => [
-      '<span class="mt-dim">Available commands:</span>',
-      '  <span class="mt-green">whoami</span>          — About me',
-      '  <span class="mt-green">ls</span>              — List pages',
-      '  <span class="mt-green">neofetch</span>        — System info',
-      '  <span class="mt-green">skills</span>          — My skill stack',
-      '  <span class="mt-green">projects</span>        — My projects',
-      '  <span class="mt-green">contact</span>         — Get in touch',
-      '  <span class="mt-green">ping</span>            — Ping the developer',
-      '  <span class="mt-green">hire</span>            — Make a job offer',
-      '  <span class="mt-green">cv</span>              — Open CV PDF',
-      '  <span class="mt-green">github</span>          — Open GitHub profile',
-      '  <span class="mt-green">linkedin</span>        — Open LinkedIn',
-      '  <span class="mt-green">uname</span>           — System info',
-      '  <span class="mt-green">history</span>         — Command history',
-      '  <span class="mt-green">visits</span>          — Nombre de visites',
-      '  <span class="mt-green">hack</span>            — ???',
-      '  <span class="mt-green">open [page]</span>     — Navigate (ex: open about)',
-      '  <span class="mt-green">date</span>            — Current date',
-      '  <span class="mt-green">matrix</span>          — Toggle matrix intensity',
-      '  <span class="mt-green">indice</span>          — Devinette : page cachee',
-      '  <span class="mt-green">clear</span>           — Clear terminal',
-    ].join('\n'),
+    help: () => {
+      const rows = [
+        ['whoami',      'Qui je suis',                    'About me'],
+        ['ls',          'Lister les pages',               'List pages'],
+        ['neofetch',    'Infos système',                  'System info'],
+        ['skills',      'Mes compétences',                'My skills'],
+        ['projects',    'Mes projets',                    'My projects'],
+        ['contact',     'Me contacter',                   'Get in touch'],
+        ['ping',        'Pinger le développeur',          'Ping the developer'],
+        ['hire',        'Faire une offre de stage',       'Make an internship offer'],
+        ['cv',          'Ouvrir le CV (PDF)',             'Open the CV (PDF)'],
+        ['github',      'Ouvrir mon GitHub',              'Open GitHub profile'],
+        ['linkedin',    'Ouvrir mon LinkedIn',            'Open LinkedIn'],
+        ['uname',       'Infos système',                  'System info'],
+        ['history',     'Historique des commandes',       'Command history'],
+        ['visits',      'Nombre de visites',              'Visit count'],
+        ['hack',        '???',                            '???'],
+        ['open [page]', 'Aller sur une page (ex : open about)', 'Navigate (e.g. open about)'],
+        ['date',        'Date et heure',                  'Current date'],
+        ['matrix',      'Intensité de la pluie Matrix',   'Toggle matrix intensity'],
+        ['indice',      'Devinette : la page cachée',     'Riddle: the hidden page'],
+        ['clear',       'Vider le terminal',              'Clear terminal'],
+      ];
+      return ['<span class="mt-dim">' + t('Commandes disponibles :', 'Available commands:') + '</span>']
+        .concat(rows.map(([c, fr, en]) => '  <span class="mt-green">' + c.padEnd(16) + '</span>— ' + t(fr, en)))
+        .join('\n');
+    },
 
     whoami: () => t([
       '<span class="mt-green">jibril_filali</span>',
       '  Formation : BUT MMI, 2e année · IUT de Troyes',
       '  Agence    : président de Narukla, agence web étudiante',
-      '  Status    : <span class="mt-green">● cherche un stage pour 2027</span>',
+      '  Statut    : <span class="mt-green">● cherche un stage pour 2027</span>',
       '  Stack     : HTML · CSS · JS · Astro · PHP · Python · SQL · MongoDB',
       '  Lieu      : Troyes / Lyon',
     ], [
@@ -599,13 +603,13 @@ function initMiniTerminal() {
     ]).join('\n'),
 
     ls: () => [
-      '<span class="mt-dim">total 5 pages</span>',
-      '  drwxr-xr-x  <span class="mt-green">index.html</span>     — Home',
-      '  drwxr-xr-x  <span class="mt-green">about.html</span>     — About me',
-      '  drwxr-xr-x  <span class="mt-green">projects.html</span>  — Projects',
-      '  drwxr-xr-x  <span class="mt-green">skills.html</span>    — Skills',
-      '  drwxr-xr-x  <span class="mt-green">contact.html</span>   — Contact',
-      '  -rw-------  <span class="mt-dim">???.html</span>         — [ENCRYPTED]',
+      '<span class="mt-dim">' + t('5 pages au total', 'total 5 pages') + '</span>',
+      '  drwxr-xr-x  <span class="mt-green">index.html</span>     — ' + t('Accueil', 'Home'),
+      '  drwxr-xr-x  <span class="mt-green">about.html</span>     — ' + t('À propos', 'About me'),
+      '  drwxr-xr-x  <span class="mt-green">projects.html</span>  — ' + t('Projets', 'Projects'),
+      '  drwxr-xr-x  <span class="mt-green">skills.html</span>    — ' + t('Compétences', 'Skills'),
+      '  drwxr-xr-x  <span class="mt-green">contact.html</span>   — ' + t('Contact', 'Contact'),
+      '  -rw-------  <span class="mt-dim">???.html</span>         — ' + t('[CHIFFRÉ]', '[ENCRYPTED]'),
     ].join('\n'),
 
     neofetch: () => [
@@ -626,11 +630,10 @@ function initMiniTerminal() {
 
     skills: () => [
       '<span class="mt-dim">cat skills.txt</span>',
-      '  <span class="mt-green">Frontend</span>   ████████████████░░░░  80%  HTML5 · CSS3 · JavaScript · GSAP',
-      '  <span class="mt-green">Backend</span>    █████████████░░░░░░░  65%  PHP · Python · Node.js',
-      '  <span class="mt-green">Database</span>   ████████████░░░░░░░░  60%  SQL · MongoDB',
-      '  <span class="mt-green">DevOps</span>     ██████████░░░░░░░░░░  50%  Docker · Git · Cloudflare',
-      '  <span class="mt-green">Design</span>     ███████████████░░░░░  75%  Figma · UX/UI',
+      '  <span class="mt-green">' + t('Avancé', 'Advanced').padEnd(14) + '</span>HTML · CSS · PHP · Docker · Render',
+      '  <span class="mt-green">' + t('Intermédiaire', 'Intermediate').padEnd(14) + '</span>JavaScript · Git · Figma · Supabase',
+      '  <span class="mt-green">' + t('Notions', 'Basics').padEnd(14) + '</span>Python · SQL · MongoDB · Bash',
+      '  \u2192 <span class="mt-white">open skills</span> ' + t('pour le détail', 'for the full list'),
     ].join('\n'),
 
     projects: () => [
@@ -653,11 +656,11 @@ function initMiniTerminal() {
     ].join('\n'),
 
     indice: () => [
-      '<span class="mt-green">[ DEVINETTE — PAGE CACHEE ]</span>',
+      '<span class="mt-green">[ DEVINETTE · PAGE CACHÉE ]</span>',
       '<span class="mt-dim">─────────────────────────────────────────</span>',
-      '  Les developpeurs me cachent dans leur code comme un tresor.',
-      '  Mon nom est compose de deux mots anglais :',
-      '      le premier designe une fete religieuse du printemps,',
+      '  Les développeurs me cachent dans leur code comme un trésor.',
+      '  Mon nom est composé de deux mots anglais :',
+      '      le premier désigne une fête religieuse du printemps,',
       '      le second, ce que les poules pondent.',
       '  Ajoute .html au bout, et tu me trouveras.',
       '<span class="mt-dim">─────────────────────────────────────────</span>',
@@ -677,25 +680,25 @@ function initMiniTerminal() {
       canvas.style.opacity = current > 0.15 ? '0.12' : '0.45';
       canvas.style.transition = 'opacity 1s';
       return current > 0.15
-        ? '<span class="mt-dim">Matrix intensity: normal</span>'
-        : '<span class="mt-green">Matrix intensity: MAXIMUM</span>';
+        ? '<span class="mt-dim">' + t('Intensité Matrix : normale', 'Matrix intensity: normal') + '</span>'
+        : '<span class="mt-green">' + t('Intensité Matrix : MAXIMUM', 'Matrix intensity: MAXIMUM') + '</span>';
     },
 
     ping: () => [
-      '<span class="mt-dim">PING jibril.dev — 32 bytes of data</span>',
-      '  Reply from jibril.dev: bytes=32 time=<span class="mt-green">12ms</span> TTL=64',
-      '  Reply from jibril.dev: bytes=32 time=<span class="mt-green">9ms</span>  TTL=64',
-      '  Reply from jibril.dev: bytes=32 time=<span class="mt-green">11ms</span> TTL=64',
+      '<span class="mt-dim">PING jibril-filali.github.io — 32 bytes of data</span>',
+      '  Reply from jibril-filali.github.io: bytes=32 time=<span class="mt-green">12ms</span> TTL=64',
+      '  Reply from jibril-filali.github.io: bytes=32 time=<span class="mt-green">9ms</span>  TTL=64',
+      '  Reply from jibril-filali.github.io: bytes=32 time=<span class="mt-green">11ms</span> TTL=64',
       '  <span class="mt-green">Packets: Sent=3, Received=3, Lost=0 (0% loss)</span>',
-      '  <span class="mt-dim">→ Developer is ONLINE and responding fast.</span>',
+      '  <span class="mt-dim">→ ' + t('Développeur en ligne, il répond vite.', 'Developer is online and replies fast.') + '</span>',
     ].join('\n'),
 
     hire: () => [
-      '<span class="mt-green">[ OFFER RECEIVED ]</span>',
-      '  Processing request: sudo hire jibril...',
-      '  Checking availability: <span class="mt-green">● ' + t('DISPONIBLE — stage 2027', 'AVAILABLE — 2027 internship') + '</span>',
-      '  Stack match:          <span class="mt-green">✓ 97% compatible</span>',
-      '  Response time:        <span class="mt-green">fast</span>',
+      '<span class="mt-green">' + t('[ OFFRE REÇUE ]', '[ OFFER RECEIVED ]') + '</span>',
+      '  ' + t('Traitement de la demande', 'Processing request') + ' : sudo hire jibril...',
+      '  ' + t('Disponibilité', 'Availability') + '         : <span class="mt-green">● ' + t('DISPONIBLE — stage 2027', 'AVAILABLE — 2027 internship') + '</span>',
+      
+      '  ' + t('Délai de réponse', 'Response time') + '      : <span class="mt-green">' + t('rapide', 'fast') + '</span>',
       '  → <span class="mt-white">open contact</span> ' + t('pour envoyer une offre.', 'to send an offer.'),
     ].join('\n'),
 
@@ -1242,7 +1245,7 @@ function initIdleMode() {
       idle = true;
       canvas.style.opacity = '0.3';
       canvas.style.transition = 'opacity 4s';
-      showToast(t('[ IDLE MODE ] — bougez pour revenir', '[ IDLE MODE ] — move to come back'));
+      showToast(t('[ MODE VEILLE ] Bougez pour revenir', '[ IDLE MODE ] Move to come back'));
     }, 18000);
   }
   ['mousemove','keydown','scroll','click','touchstart'].forEach(ev => {
@@ -1256,12 +1259,12 @@ function initIdleMode() {
 ───────────────────────────────────── */
 function initKeyboardShortcuts() {
   const shortcuts = [
-    { key: '`',              desc: 'Ouvrir / fermer le terminal' },
-    { key: 'H',              desc: 'Afficher ces raccourcis' },
-    { key: 'Esc',            desc: 'Fermer terminal / menu' },
-    { key: '↑↑↓↓←→←→BA',  desc: 'Konami Code — Hacker mode' },
-    { key: 'hack',           desc: 'Commande secrète (terminal)' },
-    { key: 'hire',           desc: 'Faire une offre (terminal)' },
+    { key: '`',              desc: t('Ouvrir / fermer le terminal', 'Open / close the terminal') },
+    { key: 'H',              desc: t('Afficher ces raccourcis', 'Show these shortcuts') },
+    { key: 'Esc',            desc: t('Fermer le terminal ou le menu', 'Close terminal / menu') },
+    { key: '↑↑↓↓←→←→BA',  desc: t('Code Konami : mode hacker', 'Konami code: hacker mode') },
+    { key: 'hack',           desc: t('Commande secrète (terminal)', 'Secret command (terminal)') },
+    { key: 'hire',           desc: t('Faire une offre (terminal)', 'Make an offer (terminal)') },
   ];
 
   const popup = document.createElement('div');

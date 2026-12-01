@@ -17,11 +17,11 @@
   <div class="loader" id="loader">
     <div class="loader-inner">
       <div class="loader-lines">
-        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Initializing secret protocol...</p>
-        <p class="loader-line"><span class="ts">[ 0.234 ]</span> Scanning for intruders... <span class="ok">CLEAR</span></p>
-        <p class="loader-line"><span class="ts">[ 0.456 ]</span> Loading challenge module... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.712 ]</span> Encrypting channel... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Access granted.</p>
+        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Activation du protocole secret...</p>
+        <p class="loader-line"><span class="ts">[ 0.234 ]</span> Recherche d'intrus... <span class="ok">RAS</span></p>
+        <p class="loader-line"><span class="ts">[ 0.456 ]</span> Chargement du défi... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.712 ]</span> Chiffrement du canal... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Accès autorisé.</p>
       </div>
       <div class="loader-bar-wrap">
         <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
@@ -86,10 +86,10 @@
 
         <!-- BOOT SEQUENCE -->
         <div class="eg-boot-seq" id="bootSeq">
-          <p class="eg-boot-line"><span class="ts">[ 0.000 ]</span> Initializing secret protocol...</p>
-          <p class="eg-boot-line"><span class="ts">[ 0.234 ]</span> Scanning for intruders... <span class="ok">CLEAR</span></p>
-          <p class="eg-boot-line"><span class="ts">[ 0.456 ]</span> Loading challenge module... <span class="ok">OK</span></p>
-          <p class="eg-boot-line"><span class="ts">[ 0.712 ]</span> Decrypting question... <span class="ok">READY</span></p>
+          <p class="eg-boot-line"><span class="ts">[ 0.000 ]</span> Activation du protocole secret...</p>
+          <p class="eg-boot-line"><span class="ts">[ 0.234 ]</span> Recherche d'intrus... <span class="ok">RAS</span></p>
+          <p class="eg-boot-line"><span class="ts">[ 0.456 ]</span> Chargement du défi... <span class="ok">OK</span></p>
+          <p class="eg-boot-line"><span class="ts">[ 0.712 ]</span> Déchiffrement de la question... <span class="ok">PRÊT</span></p>
         </div>
 
         <!-- CHALLENGE ZONE -->
@@ -137,7 +137,7 @@
                 Bravo ! Vous faites partie des rares visiteurs qui ont trouvé cette page cachée.<br><br>
                 <span style="color:var(--green);font-weight:700;">INFO :</span>
                 <strong style="color:var(--green);font-size:1.05rem;"> Je cherche un stage en 2027 !</strong><br><br>
-                Envoyez-moi un mail avec un screenshot pour me prouver que vous avez réussi 😄
+                Envoyez-moi un mail avec une capture d'écran pour me prouver que vous avez réussi 😄
               </p>
 
               <div class="ascii-art">
@@ -157,20 +157,20 @@
 
             <!-- LEADERBOARD -->
             <div class="leaderboard-section">
-              <p class="lb-title">🏆 Hall of Détectives</p>
+              <p class="lb-title">🏆 Tableau des détectives</p>
 
               <!-- Entrées dynamiques (localStorage) -->
               <div id="lbDynamic"></div>
 
               <!-- Formulaire d'inscription -->
               <div class="detective-form" id="detectiveForm">
-                <p><span class="prompt">&gt;</span> Inscris ton alias dans le Hall of Détectives :</p>
+                <p><span class="prompt">&gt;</span> Inscrivez votre pseudo au tableau des détectives :</p>
                 <div class="detective-input-row">
                   <input
                     type="text"
                     id="detectiveAlias"
                     class="detective-input"
-                    placeholder="Ton alias de détective..."
+                    placeholder="Votre pseudo de détective..."
                     maxlength="24"
                     autocomplete="off"
                   >
@@ -179,7 +179,7 @@
               </div>
 
               <div id="detectiveBadge" style="display:none; margin-top:1rem; padding:.75rem 1rem; border:1px solid var(--border-bright); border-radius:3px; font-size:.8rem; color:var(--green);">
-                ✅ Bien joué, <strong id="badgeName"></strong> ! Tu es dans le Hall of Détectives.
+                ✅ Bien joué, <strong id="badgeName"></strong> ! Vous êtes au tableau des détectives.
               </div>
             </div>
 
@@ -195,9 +195,9 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-bottom">
-        <p class="footer-bottom-left"><span class="prompt">~$</span> Developed with ❤️ by Jibril Filali · 2026</p>
+        <p class="footer-bottom-left"><span class="prompt">~$</span> Conçu et développé par Jibril Filali · 2026</p>
         <div class="footer-bottom-right">
-          <span class="footer-online"><span class="availability-dot"></span> ONLINE</span>
+          <span class="footer-online"><span class="availability-dot"></span> EN LIGNE</span>
         </div>
       </div>
     </div>

@@ -33,11 +33,11 @@
   <div class="loader" id="loader">
     <div class="loader-inner">
       <div class="loader-lines">
-        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Initializing portfolio...</p>
-        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Loading modules... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Mounting filesystem... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Starting services... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Welcome, user.</p>
+        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Démarrage du portfolio...</p>
+        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Chargement des modules... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Montage des fichiers... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Lancement des services... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Bienvenue.</p>
       </div>
       <div class="loader-bar-wrap">
         <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
@@ -73,7 +73,7 @@
       <li><a href="contact.html"  class="nav-link" data-index="04">./contact</a></li>
     </ul>
     <button class="nav-terminal-btn" id="navTerminalBtn" title="Ouvrir le terminal [` ]">[>_]</button>
-    <button class="nav-sound-btn" id="soundToggle" title="Toggle matrix sound">[♪ OFF]</button>
+    <button class="nav-sound-btn" id="soundToggle" title="Activer ou couper le son">[♪ OFF]</button>
     <a href="contact.html" class="nav-cta">[ Contact ]</a>
     <a href="en/projects.html" class="nav-lang" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
     <button class="nav-menu" id="navMenu" aria-label="Menu">
@@ -129,7 +129,7 @@
               <div class="project-header-row">
                 <span class="project-index">[ 01 ]</span>
                 <span class="project-status-dot active"></span>
-                <span class="project-status-label">DEPLOYED</span>
+                <span class="project-status-label">EN LIGNE</span>
                 <span class="project-date">2026</span>
               </div>
               <h3 class="project-name">&gt; Narukla, agence web étudiante</h3>
@@ -158,15 +158,15 @@
               <div class="project-header-row">
                 <span class="project-index">[ 02 ]</span>
                 <span class="project-status-dot"></span>
-                <span class="project-status-label">PAUSED</span>
+                <span class="project-status-label">EN PAUSE</span>
                 <span class="project-date">2026</span>
               </div>
               <h3 class="project-name">&gt; yuAs69Bots, bot Discord</h3>
               <p class="project-desc">
-                Bot Discord tout-en-un en français&nbsp;: un seul bot pour remplacer les trois ou quatre bots anglophones d'un serveur. 210+ commandes slash, modération par IA (Mistral), tableau de bord web avec connexion Discord et paiements St&#8203;ripe et Pa&#8203;yPal.
+                Bot Discord tout-en-un en français&nbsp;: un seul bot pour remplacer les trois ou quatre bots anglophones d'un serveur. 210+ commandes slash, modération par IA (Mistral), tableau de bord web avec connexion Discord et paiements Stripe et PayPal.
               </p>
               <div class="project-tech">
-                <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>API Mistral</span><span>St&#8203;ripe</span><span>Pa&#8203;yPal</span>
+                <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>API Mistral</span><span>Stripe</span><span>PayPal</span>
               </div>
               <div class="project-features">
                 <p class="feature-title">$ Fonctionnalités clés :</p>
@@ -174,7 +174,7 @@
                   <li>Modération par IA qui comprend le sens, sanctions progressives</li>
                   <li>Tableau de bord web pour tout régler sans commande</li>
                   <li>Tickets, niveaux écrit et vocal, salons vocaux temporaires</li>
-                  <li>Offre premium payée par webhook St&#8203;ripe ou Pa&#8203;yPal</li>
+                  <li>Offre premium payée par webhook Stripe ou PayPal</li>
                 </ul>
               </div>
               <span class="project-link-label">↗ Lire l'étude de cas</span>
@@ -187,12 +187,12 @@
               <div class="project-header-row">
                 <span class="project-index">[ 03 ]</span>
                 <span class="project-status-dot active"></span>
-                <span class="project-status-label">DEPLOYED</span>
+                <span class="project-status-label">EN LIGNE</span>
                 <span class="project-date">2026</span>
               </div>
               <h3 class="project-name">&gt; SetupClaude</h3>
               <p class="project-desc">
-                Guide en français pour prendre Claude Code en main. J'y ai intégré un terminal IA directement dans la page : tu tapes une commande, la réponse vient de Claude Haiku via l'API Anthropic.
+                Guide en français pour prendre Claude Code en main. J'y ai intégré un terminal IA directement dans la page : on tape une question, Claude Haiku répond via l'API Anthropic.
               </p>
               <div class="project-tech">
                 <span>HTML</span><span>CSS</span><span>JavaScript</span><span>API Anthropic</span>
@@ -200,9 +200,9 @@
               <div class="project-features">
                 <p class="feature-title">$ Fonctionnalités clés :</p>
                 <ul class="features-list">
-                  <li>Guide en 12 sections (installation → workflow)</li>
+                  <li>Guide en 12 sections, de l'installation aux usages avancés</li>
                   <li>Terminal IA flottant (Claude Haiku)</li>
-                  <li>Cheat sheet interactive</li>
+                  <li>Aide-mémoire interactif des commandes</li>
                   <li>Kit étudiant téléchargeable (.zip)</li>
                 </ul>
               </div>
@@ -216,7 +216,7 @@
               <div class="project-header-row">
                 <span class="project-index">[ 04 ]</span>
                 <span class="project-status-dot active"></span>
-                <span class="project-status-label">DEPLOYED</span>
+                <span class="project-status-label">EN LIGNE</span>
                 <span class="project-date">2026</span>
               </div>
               <h3 class="project-name">&gt; L'Atelier du Détail</h3>
@@ -245,12 +245,12 @@
               <div class="project-header-row">
                 <span class="project-index">[ 05 ]</span>
                 <span class="project-status-dot active"></span>
-                <span class="project-status-label">DEPLOYED</span>
+                <span class="project-status-label">EN LIGNE</span>
                 <span class="project-date">2025</span>
               </div>
               <h3 class="project-name">&gt; Site Fan Football</h3>
               <p class="project-desc">
-                Site qui retranscrit le top 50 des meilleurs clubs en Ligue des Champions et l'histoire du meilleur joueur du monde.
+                Projet de 1re année (SAE 105)&nbsp;: le top 50 des clubs en Ligue des Champions et l'histoire du meilleur joueur du monde.
               </p>
               <div class="project-tech">
                 <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Docker</span>
@@ -258,9 +258,9 @@
               <div class="project-features">
                 <p class="feature-title">$ Fonctionnalités clés :</p>
                 <ul class="features-list">
-                  <li>Upload / Remove image</li>
-                  <li>Tableau dynamique trié</li>
-                  <li>Page contact sécurisée</li>
+                  <li>Ajout et suppression d'images (PHP)</li>
+                  <li>Classement triable par colonne</li>
+                  <li>Formulaire de contact validé côté serveur</li>
                   <li>Interactions utilisateur complètes</li>
                 </ul>
               </div>
@@ -274,7 +274,7 @@
               <div class="project-header-row">
                 <span class="project-index">[ 06 ]</span>
                 <span class="project-status-dot"></span>
-                <span class="project-status-label dim">UPCOMING</span>
+                <span class="project-status-label dim">À VENIR</span>
               </div>
               <h3 class="project-name">&gt; Premiers sites clients avec Narukla</h3>
               <p class="project-desc">Ils seront présentés ici dès leur mise en ligne.</p>
@@ -294,29 +294,29 @@
         <div>
           <p class="footer-col-title">$ Navigation</p>
           <nav class="footer-nav-links">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="skills.html">Skills</a>
-            <a href="projects.html">Projects</a>
+            <a href="index.html">Accueil</a>
+            <a href="about.html">À propos</a>
+            <a href="skills.html">Compétences</a>
+            <a href="projects.html">Projets</a>
             <a href="contact.html">Contact</a>
           </nav>
         </div>
         <div>
-          <p class="footer-col-title">$ Connect</p>
+          <p class="footer-col-title">$ Réseaux</p>
           <div class="footer-socials">
             <a href="https://github.com/Jibril-Filali" class="footer-social-link" target="_blank" rel="noopener">💻 GitHub</a>
             <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" class="footer-social-link" target="_blank" rel="noopener">💼 LinkedIn</a>
           </div>
         </div>
         <div>
-          <p class="footer-col-title">$ Quote</p>
-          <p class="footer-quote">"First, solve the problem. Then, write the code." — John Johnson</p>
+          <p class="footer-col-title">$ Citation</p>
+          <p class="footer-quote">« D'abord, résoudre le problème. Ensuite, écrire le code. » · John Johnson</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-bottom-left"><span class="prompt">~$</span> Developed with ❤️ by Jibril Filali · 2026</p>
+        <p class="footer-bottom-left"><span class="prompt">~$</span> Conçu et développé par Jibril Filali · 2026</p>
         <div class="footer-bottom-right">
-          <span class="footer-online"><span class="availability-dot"></span> ONLINE</span>
+          <span class="footer-online"><span class="availability-dot"></span> EN LIGNE</span>
           <a href="easteregg.html" class="footer-secret">???</a>
         </div>
       </div>
@@ -333,19 +333,19 @@
         <span class="mt-dot" id="mtDotMax"   style="background:#28c840" title="Agrandir"></span>
       </span>
       <span class="mt-title">jibril@portfolio:~$</span>
-      <span class="mt-hint">[ ` ] ouvrir · drag pour redimensionner</span>
+      <span class="mt-hint">[ ` ] ouvrir · glisser pour redimensionner</span>
       <button class="mt-fullscreen" id="mtFullscreen" title="Plein écran">[ ⛶ ]</button>
       <button class="mt-close" id="mtClose">[ ✕ ]</button>
     </div>
     <div class="mt-output" id="mtOutput" data-lenis-prevent></div>
     <div class="mt-input-row">
       <span class="mt-prompt-inline">~$</span>
-      <input type="text" id="mtInput" class="mt-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
+      <input type="text" id="mtInput" class="mt-input" placeholder="tapez une commande..." autocomplete="off" spellcheck="false">
     </div>
   </div>
 
   <!-- SCROLL TO TOP -->
-  <button class="scroll-top-btn" id="scrollTop">[ ↑ TOP ]</button>
+  <button class="scroll-top-btn" id="scrollTop">[ ↑ HAUT ]</button>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>

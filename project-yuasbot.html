@@ -30,11 +30,11 @@
   <div class="loader" id="loader">
     <div class="loader-inner">
       <div class="loader-lines">
-        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Initializing portfolio...</p>
-        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Loading modules... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Mounting filesystem... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Starting services... <span class="ok">OK</span></p>
-        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Welcome, user.</p>
+        <p class="loader-line"><span class="ts">[ 0.000 ]</span> Démarrage du portfolio...</p>
+        <p class="loader-line"><span class="ts">[ 0.212 ]</span> Chargement des modules... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.445 ]</span> Montage des fichiers... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.673 ]</span> Lancement des services... <span class="ok">OK</span></p>
+        <p class="loader-line"><span class="ts">[ 0.891 ]</span> Bienvenue.</p>
       </div>
       <div class="loader-bar-wrap">
         <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
@@ -70,7 +70,7 @@
       <li><a href="contact.html"  class="nav-link" data-index="04">./contact</a></li>
     </ul>
     <button class="nav-terminal-btn" id="navTerminalBtn" title="Ouvrir le terminal [` ]">[>_]</button>
-    <button class="nav-sound-btn" id="soundToggle" title="Toggle matrix sound">[♪ OFF]</button>
+    <button class="nav-sound-btn" id="soundToggle" title="Activer ou couper le son">[♪ OFF]</button>
     <a href="contact.html" class="nav-cta">[ Contact ]</a>
     <a href="en/project-yuasbot.html" class="nav-lang" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
     <button class="nav-menu" id="navMenu" aria-label="Menu">
@@ -112,7 +112,7 @@
           <div class="project-header-row">
             <span class="project-index">[ 02 ]</span>
             <span class="project-status-dot"></span>
-            <span class="project-status-label">PAUSED</span>
+            <span class="project-status-label">EN PAUSE</span>
             <span class="project-date">2026</span>
           </div>
           <h1 class="project-name">&gt; yuAs69Bots</h1>
@@ -120,7 +120,7 @@
             Bot Discord tout-en-un, pensé en français. Un seul bot pour remplacer les trois ou quatre bots anglophones qu'un serveur cumule d'habitude&nbsp;: modération par IA, anti-raid, tickets, niveaux, salons vocaux temporaires, paiements et un tableau de bord web pour tout configurer. Projet personnel, conçu et développé seul de A à Z.
           </p>
           <div class="project-tech">
-            <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>API Mistral</span><span>St&#8203;ripe</span><span>Pa&#8203;yPal</span><span>Sentry</span><span>Render</span>
+            <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>API Mistral</span><span>Stripe</span><span>PayPal</span><span>Sentry</span><span>Render</span>
           </div>
         </div>
 
@@ -179,7 +179,7 @@
                 <li>Niveaux d'expérience à l'écrit et en vocal</li>
                 <li>Tickets de support par message privé, reliés à un fil du staff</li>
                 <li>Salons vocaux temporaires créés à la demande, supprimés quand ils se vident</li>
-                <li>Accueil, rôles par réaction, giveaways, suggestions, compteurs de membres</li>
+                <li>Accueil, rôles par réaction, concours, suggestions, compteurs de membres</li>
               </ul>
             </div>
           </div>
@@ -195,7 +195,7 @@
             <div class="project-features" style="margin-top:0">
               <p class="feature-title">$ Offre premium</p>
               <ul class="features-list">
-                <li>Paiement par St&#8203;ripe ou Pa&#8203;yPal, confirmé par webhook</li>
+                <li>Paiement par Stripe ou PayPal, confirmé par webhook</li>
                 <li>Code d'activation envoyé à l'acheteur, à utiliser sur son serveur</li>
                 <li>Fonctions IA réservées au premium pour maîtriser le coût de l'API</li>
               </ul>
@@ -212,7 +212,7 @@
           <ul class="case-list">
             <li><strong>Python et discord.py</strong>&nbsp;: 57 modules indépendants (cogs) chargés au démarrage, un par fonctionnalité.</li>
             <li><strong>MongoDB</strong> avec le pilote asynchrone motor&nbsp;: réglages par serveur, sanctions, niveaux, codes premium.</li>
-            <li><strong>aiohttp</strong>&nbsp;: un seul serveur web pour le tableau de bord, les webhooks de paiement et la page d'état. La signature des webhooks St&#8203;ripe est vérifiée à la main (HMAC SHA-256), sans SDK.</li>
+            <li><strong>aiohttp</strong>&nbsp;: un seul serveur web pour le tableau de bord, les webhooks de paiement et la page d'état. La signature des webhooks Stripe est vérifiée à la main (HMAC SHA-256), sans SDK.</li>
             <li><strong>OAuth 2.0 Discord</strong> et sessions chiffrées (PyNaCl) pour le tableau de bord.</li>
             <li><strong>API Mistral</strong>&nbsp;: modération, réponses aux questions et traduction.</li>
             <li><strong>Sentry</strong> pour remonter les erreurs en production, hébergement sur <strong>Render</strong>.</li>
@@ -404,29 +404,29 @@ _CSP = (
         <div>
           <p class="footer-col-title">$ Navigation</p>
           <nav class="footer-nav-links">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="skills.html">Skills</a>
-            <a href="projects.html">Projects</a>
+            <a href="index.html">Accueil</a>
+            <a href="about.html">À propos</a>
+            <a href="skills.html">Compétences</a>
+            <a href="projects.html">Projets</a>
             <a href="contact.html">Contact</a>
           </nav>
         </div>
         <div>
-          <p class="footer-col-title">$ Connect</p>
+          <p class="footer-col-title">$ Réseaux</p>
           <div class="footer-socials">
             <a href="https://github.com/Jibril-Filali" class="footer-social-link" target="_blank" rel="noopener">💻 GitHub</a>
             <a href="https://www.linkedin.com/in/jibril-filali-59b02b390/" class="footer-social-link" target="_blank" rel="noopener">💼 LinkedIn</a>
           </div>
         </div>
         <div>
-          <p class="footer-col-title">$ Quote</p>
-          <p class="footer-quote">"Make it work, make it right, make it fast." — Kent Beck</p>
+          <p class="footer-col-title">$ Citation</p>
+          <p class="footer-quote">« Faire que ça marche, puis que ce soit propre, puis que ce soit rapide. » · Kent Beck</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-bottom-left"><span class="prompt">~$</span> Developed with ❤️ by Jibril Filali · 2026</p>
+        <p class="footer-bottom-left"><span class="prompt">~$</span> Conçu et développé par Jibril Filali · 2026</p>
         <div class="footer-bottom-right">
-          <span class="footer-online"><span class="availability-dot"></span> ONLINE</span>
+          <span class="footer-online"><span class="availability-dot"></span> EN LIGNE</span>
           <a href="easteregg.html" class="footer-secret">???</a>
         </div>
       </div>
@@ -443,19 +443,19 @@ _CSP = (
         <span class="mt-dot" id="mtDotMax"   style="background:#28c840" title="Agrandir"></span>
       </span>
       <span class="mt-title">jibril@portfolio:~$</span>
-      <span class="mt-hint">[ ` ] ouvrir · drag pour redimensionner</span>
+      <span class="mt-hint">[ ` ] ouvrir · glisser pour redimensionner</span>
       <button class="mt-fullscreen" id="mtFullscreen" title="Plein écran">[ ⛶ ]</button>
       <button class="mt-close" id="mtClose">[ ✕ ]</button>
     </div>
     <div class="mt-output" id="mtOutput" data-lenis-prevent></div>
     <div class="mt-input-row">
       <span class="mt-prompt-inline">~$</span>
-      <input type="text" id="mtInput" class="mt-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
+      <input type="text" id="mtInput" class="mt-input" placeholder="tapez une commande..." autocomplete="off" spellcheck="false">
     </div>
   </div>
 
   <!-- SCROLL TO TOP -->
-  <button class="scroll-top-btn" id="scrollTop">[ ↑ TOP ]</button>
+  <button class="scroll-top-btn" id="scrollTop">[ ↑ HAUT ]</button>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>

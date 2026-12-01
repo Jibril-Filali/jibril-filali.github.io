@@ -120,7 +120,7 @@
             All-in-one Discord bot, designed for French speakers. One bot to replace the three or four English-language bots a server usually stacks up: AI moderation, anti-raid, tickets, levels, temporary voice channels, payments and a web dashboard to configure everything. Personal project, designed and built alone from start to finish.
           </p>
           <div class="project-tech">
-            <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>Mistral API</span><span>St&#8203;ripe</span><span>Pa&#8203;yPal</span><span>Sentry</span><span>Render</span>
+            <span>Python</span><span>discord.py</span><span>MongoDB</span><span>aiohttp</span><span>OAuth 2.0</span><span>Mistral API</span><span>Stripe</span><span>PayPal</span><span>Sentry</span><span>Render</span>
           </div>
         </div>
 
@@ -195,7 +195,7 @@
             <div class="project-features" style="margin-top:0">
               <p class="feature-title">$ Premium plan</p>
               <ul class="features-list">
-                <li>Payment through St&#8203;ripe or Pa&#8203;yPal, confirmed by webhook</li>
+                <li>Payment through Stripe or PayPal, confirmed by webhook</li>
                 <li>Activation code sent to the buyer, to redeem on their server</li>
                 <li>AI features limited to premium to keep API costs under control</li>
               </ul>
@@ -212,7 +212,7 @@
           <ul class="case-list">
             <li><strong>Python and discord.py</strong>: 57 independent modules (cogs) loaded at startup, one per feature.</li>
             <li><strong>MongoDB</strong> with the async driver motor: per-server settings, penalties, levels, premium codes.</li>
-            <li><strong>aiohttp</strong>: a single web server for the dashboard, the payment webhooks and the status page. St&#8203;ripe webhook signatures are verified by hand (HMAC SHA-256), without an SDK.</li>
+            <li><strong>aiohttp</strong>: a single web server for the dashboard, the payment webhooks and the status page. Stripe webhook signatures are verified by hand (HMAC SHA-256), without an SDK.</li>
             <li><strong>Discord OAuth 2.0</strong> and encrypted sessions (PyNaCl) for the dashboard.</li>
             <li><strong>Mistral API</strong>: moderation, answering questions and translation.</li>
             <li><strong>Sentry</strong> to report production errors, hosting on <strong>Render</strong>.</li>
