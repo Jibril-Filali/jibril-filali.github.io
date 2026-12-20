@@ -589,16 +589,16 @@ function initMiniTerminal() {
     whoami: () => t([
       '<span class="mt-green">jibril_filali</span>',
       '  Formation : BUT MMI, 2e année · IUT de Troyes',
-      '  Agence    : président de Narukla, agence web étudiante',
+      '  Agence    : fondateur de MOJF, sites web pour commerces (mojf.fr)',
       '  Statut    : <span class="mt-green">● cherche un stage pour 2027</span>',
-      '  Stack     : HTML · CSS · JS · Astro · PHP · Python · SQL · MongoDB',
+      '  Stack     : HTML · CSS · JS · Next.js · Astro · PHP · Python · SQL · MongoDB',
       '  Lieu      : Troyes / Lyon',
     ], [
       '<span class="mt-green">jibril_filali</span>',
       '  Studies   : BUT MMI (web & multimedia degree), 2nd year · IUT de Troyes',
-      '  Agency    : president of Narukla, a student web agency',
+      '  Agency    : founder of MOJF, websites for local businesses (mojf.fr)',
       '  Status    : <span class="mt-green">● looking for an internship in 2027</span>',
-      '  Stack     : HTML · CSS · JS · Astro · PHP · Python · SQL · MongoDB',
+      '  Stack     : HTML · CSS · JS · Next.js · Astro · PHP · Python · SQL · MongoDB',
       '  Location  : Troyes / Lyon, France',
     ]).join('\n'),
 
@@ -638,7 +638,7 @@ function initMiniTerminal() {
 
     projects: () => [
       '<span class="mt-dim">ls ./projects/</span>',
-      '  <span class="mt-green">[01]</span> Narukla                 — Astro/Cloudflare/SQL      <span class="mt-dim">2026</span>',
+      '  <span class="mt-green">[01]</span> MOJF                    — Next.js/React/TypeScript  <span class="mt-dim">2026</span>',
       '  <span class="mt-green">[02]</span> yuAs69Bots              — Python/MongoDB/OAuth 2.0  <span class="mt-dim">2026</span>',
       '  <span class="mt-green">[03]</span> SetupClaude             — HTML/CSS/JS/API Anthropic <span class="mt-dim">2026</span>',
       '  <span class="mt-green">[04]</span> L\'Atelier du Détail     — HTML/CSS/JS/Java/Spring   <span class="mt-dim">2026</span>',

@@ -1336,6 +1336,8 @@ html.lenis { height: auto; }
 
 .project-screen-img {
   width: 100%;
+  /* sans ça, l'attribut height du HTML fixe la hauteur et casse le 16/9 sur mobile */
+  height: auto;
   display: block;
   aspect-ratio: 16/9;
   object-fit: cover;
